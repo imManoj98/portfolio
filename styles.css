@@ -506,7 +506,7 @@ html, body {
   flex-direction: row;
   justify-content: center;
   flex-wrap: wrap;
-  align-items: stretch;
+  align-items: flex-start;
   gap: 28px;
   perspective: 1000px;
 }
@@ -516,6 +516,7 @@ html, body {
   width: 30%;
   min-width: 270px;
   max-width: 360px;
+  height: fit-content;
   flex: 1 1 280px;
   border-radius: 16px;
   overflow: hidden;
@@ -537,7 +538,7 @@ html, body {
   position: relative;
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   text-decoration: none;
   transform-style: preserve-3d;
   overflow: hidden;
@@ -547,8 +548,6 @@ html, body {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
   border-radius: 15px;
   transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), filter 500ms ease;
 }
@@ -857,7 +856,7 @@ html, body {
   .screen.about-block {
     flex-direction: column-reverse;
     text-align: center;
-    gap: 36px;
+    gap: 28px;
   }
 
   .div-block-7 {
@@ -918,45 +917,175 @@ html, body {
 }
 
 @media screen and (max-width: 767px) {
+  .container-block {
+    width: 90vw;
+    min-height: auto;
+    justify-content: flex-start;
+    padding: 28px 0 36px 0;
+  }
+
+  .position-block {
+    min-height: auto;
+  }
+
+  .back-btn-container {
+    justify-content: center;
+    margin-bottom: 14px;
+    min-height: 34px;
+  }
+
+  .screen.landing {
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+  }
+
   .heading.h1 {
-    font-size: 3.8rem;
+    font-size: 3.4rem;
+    line-height: 1.1;
+    margin-bottom: 6px;
   }
 
   .heading.h2 {
-    font-size: 2.5rem;
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .heading.h3 {
+    text-align: center;
+    align-self: center;
+    margin-bottom: 4px;
+  }
+
+  .text.textbox {
+    max-width: 100%;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  .nav-block {
+    justify-content: center;
+    margin-top: 14px;
+    margin-bottom: 0;
+  }
+
+  .nav-block.in-contact-block {
+    align-self: center;
+    margin-top: 4px;
+    margin-bottom: 10px;
+  }
+
+  .div-block-5 {
+    margin-right: 12px;
+  }
+
+  .screen.about-block {
+    gap: 20px;
+  }
+
+  .div-block-2 {
+    gap: 18px;
   }
 
   .work-card {
     width: 46%;
-    min-width: 240px;
+    min-width: 220px;
+  }
+
+  .div-block-3 {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .textarea-field {
+    min-height: 90px;
+  }
+
+  .form-block {
+    margin-top: 10px;
   }
 }
 
 @media screen and (max-width: 479px) {
   .container-block {
     width: 92vw;
-    padding: 40px 0 60px 0;
+    min-height: auto;
+    justify-content: flex-start;
+    padding: 20px 0 28px 0;
+  }
+
+  .position-block {
+    min-height: auto;
+  }
+
+  .back-btn-container {
+    justify-content: center;
+    margin-bottom: 12px;
+    min-height: 30px;
+  }
+
+  .screen.landing {
+    align-items: center;
+    text-align: center;
+    gap: 4px;
   }
 
   .heading.h1 {
-    font-size: 2.8rem;
+    font-size: 2.6rem;
+    line-height: 1.12;
+    margin-bottom: 4px;
   }
 
   .heading.h2 {
     font-size: 2rem;
+    line-height: 1.15;
+    margin-bottom: 6px;
   }
 
   .heading.h3 {
-    font-size: 1.7rem;
+    font-size: 1.65rem;
+    line-height: 1.2;
+    text-align: center;
+    align-self: center;
   }
 
   .text.textbox {
-    font-size: 0.95rem;
-    line-height: 1.65;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  .text.textbox.bold {
+    font-size: 1.05rem;
+    margin-bottom: 2px;
   }
 
   .nav-block {
     flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 12px;
+    margin-bottom: 0;
+  }
+
+  .nav-block.in-contact-block {
+    align-self: center;
+    margin-top: 4px;
+    margin-bottom: 8px;
+  }
+
+  .div-block-5 {
+    margin-right: 10px;
+    gap: 8px;
+  }
+
+  .screen.about-block {
+    gap: 18px;
+  }
+
+  .div-block-2 {
+    justify-content: center;
+    gap: 16px;
   }
 
   .work-card {
@@ -965,12 +1094,42 @@ html, body {
   }
 
   .div-block-6 {
-    width: 220px;
+    width: 200px;
+  }
+
+  .div-block-8 {
+    margin-top: 4px;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+  }
+
+  .text-block-7 {
+    margin-top: 2px;
+    font-size: 0.95rem;
+  }
+
+  .form-block {
+    margin-top: 10px;
+  }
+
+  .div-block-3 {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .text-field {
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
+
+  .textarea-field {
+    min-height: 80px;
   }
 
   .button.b1, .button.b2, .button.b3 {
-    min-width: 90px;
-    font-size: 0.9rem;
-    padding: 0 14px;
+    min-width: 88px;
+    height: 38px;
+    font-size: 0.88rem;
+    padding: 0 12px;
   }
 }
