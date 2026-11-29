@@ -8,13 +8,14 @@
   <meta property="og:title" content="Manoj Salunke | UX Designer" />
   <meta property="og:description" content="UX Designer Portfolio — Fleet Management, Backgammon Galaxy, gammon.gg, Mirana App, Bake n' Take, and AR Game UI/UX." />
 
-  <!-- Local Favicons -->
+  <!-- Favicons -->
   <link rel="icon" type="image/png" href="portfolio-assets/favicon/favicon-32.png" />
   <link rel="apple-touch-icon" href="portfolio-assets/favicon/apple-touch-icon-256.png" />
 
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- dotLottie Player for Background Animation -->
@@ -24,153 +25,257 @@
   <!-- Background Lottie Animation Wrapper -->
   <div class="bg-wrapper">
     <dotlottie-player
-      src="portfolio-assets/lottie/background.lottie"
+      src="https://lottie.host/135518b4-4e02-45b8-8cf5-17bc66a336df/gabBdWL1ZH.lottie"
       background="transparent"
-      speed="1"
       class="background-video"
       direction="1"
-      playMode="normal"
       loop
       autoplay
-      preserveAspectRatio="xMidYMid slice">
+      playmode="normal"
+      preserveaspectratio="xMidYMid slice"
+      speed="1">
     </dotlottie-player>
   </div>
 
   <main class="viewport">
     <div class="container-block">
-      <div class="position-block">
-
-        <!-- Back Button (Visible on Works, About, Contact screens) -->
-        <button id="back-btn" class="back-button" type="button" aria-label="Go back to home">
-          &larr; Back
+      <!-- Dedicated Back Button row above the screens -->
+      <div class="back-btn-container">
+        <button aria-label="Go back to home" class="back-button" id="back-btn" type="button">
+          <span style="font-size: 1.15rem; line-height: 1;">&larr;</span>
+          <span>Back</span>
         </button>
+      </div>
 
+      <div class="position-block">
         <!-- SCREEN 1: LANDING -->
-        <section id="screen-landing" class="screen landing active" aria-label="Introduction">
+        <section aria-label="Introduction" class="screen landing active" id="screen-landing">
           <div class="text textbox bold">Hello! I'm </div>
           <h1 class="heading h1">Manoj Salunke</h1>
           <div class="text textbox">
             UX designer with a strong technical background, bringing a unique blend of creativity and analytical problem-solving skills to create intuitive and visually appealing digital experiences.
           </div>
-          <nav class="nav-block" aria-label="Primary Navigation">
-            <a href="#works" class="button b1" data-target="works">Works</a>
-            <a href="#about" class="button b2" data-target="about">About</a>
-            <a href="#contact" class="button b3" data-target="contact">Contact</a>
+          <nav aria-label="Primary Navigation" class="nav-block">
+            <a class="button b1" data-target="works" href="#works">Works</a>
+            <a class="button b2" data-target="about" href="#about">About</a>
+            <a class="button b3" data-target="contact" href="#contact">Contact</a>
           </nav>
         </section>
 
         <!-- SCREEN 2: WORKS -->
-        <section id="screen-works" class="screen works-screen" aria-label="Selected Works">
+        <section aria-label="Selected Works" class="screen works-screen" id="screen-works">
           <div class="div-block-2">
             <!-- Card 1: Fleet Management System -->
             <div class="work-card">
-              <a href="https://acute-lightning-a96.notion.site/Case-Study-Designing-the-Fleet-Management-System-1aed26d73b3a808aaf7ae97cf0e75898?pvs=143" target="_blank" rel="noopener noreferrer" class="link-box">
+              <a class="link-box" href="https://acute-lightning-a96.notion.site/Case-Study-Designing-the-Fleet-Management-System-1aed26d73b3a808aaf7ae97cf0e75898?pvs=143" rel="noopener noreferrer" target="_blank">
                 <picture>
                   <source srcset="portfolio-assets/images/fleet-management.webp" type="image/webp" />
                   <img
-                    src="portfolio-assets/images/fleet-management.png"
                     alt="Fleet Management Telematics Platform Case Study"
                     class="card-image"
                     loading="lazy"
                     decoding="async"
                     width="600"
                     height="400"
+                    src="portfolio-assets/images/fleet-management.png"
+                    srcset="https://cdn.prod.website-files.com/624aab5f21e2909283a67638/680ba163b849b8c0e958ce48_1-p-500.png 500w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/680ba163b849b8c0e958ce48_1-p-800.png 800w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/680ba163b849b8c0e958ce48_1-p-1080.png 1080w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/680ba163b849b8c0e958ce48_1-p-1600.png 1600w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/680ba163b849b8c0e958ce48_1.png 2000w"
+                    sizes="(max-width: 479px) 93vw, (max-width: 767px) 43vw, (max-width: 991px) 45vw, 28vw"
                   />
                 </picture>
+                <div class="card-overlay">
+                  <div class="overlay-tag">Telematics &amp; IoT</div>
+                  <div class="overlay-middle">
+                    <h3 class="overlay-title">Fleet Management System</h3>
+                  </div>
+                  <div class="overlay-action">
+                    <span>View Case Study</span>
+                    <span class="arrow">&nearr;</span>
+                  </div>
+                </div>
+                <div class="card-glare"></div>
               </a>
             </div>
 
             <!-- Card 2: Mirana App UX Case Study -->
             <div class="work-card">
-              <a href="https://www.figma.com/deck/tsQATUa81bTaq6MNGGcWTW/UX-Case-Study?node-id=1-164&t=xvUO1L7YtUsW0nkx-1" target="_blank" rel="noopener noreferrer" class="link-box">
+              <a class="link-box" href="https://www.figma.com/deck/tsQATUa81bTaq6MNGGcWTW/UX-Case-Study?node-id=1-164&t=xvUO1L7YtUsW0nkx-1" rel="noopener noreferrer" target="_blank">
                 <picture>
                   <source srcset="portfolio-assets/images/mirana-app.webp" type="image/webp" />
                   <img
-                    src="portfolio-assets/images/mirana-app.png"
                     alt="Mirana App UX Case Study"
                     class="card-image"
                     loading="lazy"
                     decoding="async"
                     width="600"
                     height="400"
+                    src="portfolio-assets/images/mirana-app.png"
+                    srcset="https://cdn.prod.website-files.com/624aab5f21e2909283a67638/649b338bec72812575890bd4_Slide%2001-p-500.png 500w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/649b338bec72812575890bd4_Slide%2001-p-800.png 800w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/649b338bec72812575890bd4_Slide%2001-p-1080.png 1080w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/649b338bec72812575890bd4_Slide%2001-p-1600.png 1600w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/649b338bec72812575890bd4_Slide%2001.png 2000w"
+                    sizes="(max-width: 479px) 93vw, (max-width: 767px) 43vw, (max-width: 991px) 45vw, 28vw"
                   />
                 </picture>
+                <div class="card-overlay">
+                  <div class="overlay-tag">Mobile App UX</div>
+                  <div class="overlay-middle">
+                    <h3 class="overlay-title">Mirana App Case Study</h3>
+                  </div>
+                  <div class="overlay-action">
+                    <span>View Case Study</span>
+                    <span class="arrow">&nearr;</span>
+                  </div>
+                </div>
+                <div class="card-glare"></div>
               </a>
             </div>
 
             <!-- Card 3: Backgammon Galaxy App -->
             <div class="work-card">
-              <a href="https://www.backgammongalaxy.com/" target="_blank" rel="noopener noreferrer" class="link-box">
+              <a class="link-box" href="https://www.backgammongalaxy.com/" rel="noopener noreferrer" target="_blank">
                 <picture>
                   <source srcset="portfolio-assets/images/backgammon-galaxy.webp" type="image/webp" />
                   <img
-                    src="portfolio-assets/images/backgammon-galaxy.png"
                     alt="Backgammon Galaxy Gameplay Application"
                     class="card-image"
                     loading="lazy"
                     decoding="async"
                     width="600"
                     height="400"
+                    src="portfolio-assets/images/backgammon-galaxy.png"
+                    srcset="https://cdn.prod.website-files.com/624aab5f21e2909283a67638/6acb4ce808b8632626f0e731_04ba6009343939b2fa28acc277a89f96_BG%20App-p-500.png 500w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/6acb4ce808b8632626f0e731_04ba6009343939b2fa28acc277a89f96_BG%20App-p-800.png 800w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/6acb4ce808b8632626f0e731_04ba6009343939b2fa28acc277a89f96_BG%20App-p-1080.png 1080w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/6acb4ce808b8632626f0e731_04ba6009343939b2fa28acc277a89f96_BG%20App-p-1600.png 1600w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/6acb4ce808b8632626f0e731_04ba6009343939b2fa28acc277a89f96_BG%20App.png 2000w"
+                    sizes="(max-width: 479px) 93vw, (max-width: 767px) 43vw, (max-width: 991px) 45vw, 28vw"
                   />
                 </picture>
+                <div class="card-overlay">
+                  <div class="overlay-tag">Gaming UI</div>
+                  <div class="overlay-middle">
+                    <h3 class="overlay-title">Backgammon Galaxy</h3>
+                  </div>
+                  <div class="overlay-action">
+                    <span>Explore Project</span>
+                    <span class="arrow">&nearr;</span>
+                  </div>
+                </div>
+                <div class="card-glare"></div>
               </a>
             </div>
 
             <!-- Card 4: gammon.gg Tournament Platform -->
             <div class="work-card">
-              <a href="https://www.gammon.gg/" target="_blank" rel="noopener noreferrer" class="link-box">
+              <a class="link-box" href="https://www.gammon.gg/" rel="noopener noreferrer" target="_blank">
                 <picture>
                   <source srcset="portfolio-assets/images/gammon-gg.webp" type="image/webp" />
                   <img
-                    src="portfolio-assets/images/gammon-gg.png"
                     alt="gammon.gg Tournament Platform"
                     class="card-image"
                     loading="lazy"
                     decoding="async"
                     width="600"
                     height="400"
+                    src="portfolio-assets/images/gammon-gg.png"
+                    srcset="https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0badf340fb0a07eea665_a8a899eddc0347b233ce87fe699c3ebb_Artboard%203%404x-p-500.png 500w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0badf340fb0a07eea665_a8a899eddc0347b233ce87fe699c3ebb_Artboard%203%404x-p-800.png 800w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0badf340fb0a07eea665_a8a899eddc0347b233ce87fe699c3ebb_Artboard%203%404x-p-1080.png 1080w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0badf340fb0a07eea665_a8a899eddc0347b233ce87fe699c3ebb_Artboard%203%404x-p-1600.png 1600w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0badf340fb0a07eea665_a8a899eddc0347b233ce87fe699c3ebb_Artboard%203%404x.png 2000w"
+                    sizes="(max-width: 479px) 93vw, (max-width: 767px) 43vw, (max-width: 991px) 45vw, 28vw"
                   />
                 </picture>
+                <div class="card-overlay">
+                  <div class="overlay-tag">Web Platform</div>
+                  <div class="overlay-middle">
+                    <h3 class="overlay-title">gammon.gg Platform</h3>
+                  </div>
+                  <div class="overlay-action">
+                    <span>Explore Project</span>
+                    <span class="arrow">&nearr;</span>
+                  </div>
+                </div>
+                <div class="card-glare"></div>
               </a>
             </div>
 
             <!-- Card 5: Bake n' Take -->
             <div class="work-card">
-              <a href="https://www.behance.net/gallery/137821687/Bake-n-Take" target="_blank" rel="noopener noreferrer" class="link-box">
+              <a class="link-box" href="https://www.behance.net/gallery/137821687/Bake-n-Take" rel="noopener noreferrer" target="_blank">
                 <picture>
                   <source srcset="portfolio-assets/images/bake-n-take.webp" type="image/webp" />
                   <img
-                    src="portfolio-assets/images/bake-n-take.png"
                     alt="Bake n' Take Bakery App Case Study"
                     class="card-image"
                     loading="lazy"
                     decoding="async"
                     width="600"
                     height="400"
+                    src="portfolio-assets/images/bake-n-take.png"
+                    srcset="https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0b7e7972100127abdd8e_Frame%201-p-500.png 500w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0b7e7972100127abdd8e_Frame%201-p-800.png 800w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0b7e7972100127abdd8e_Frame%201-p-1080.png 1080w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0b7e7972100127abdd8e_Frame%201-p-1600.png 1600w,
+                            https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0b7e7972100127abdd8e_Frame%201.png 2000w"
+                    sizes="(max-width: 479px) 93vw, (max-width: 767px) 43vw, (max-width: 991px) 45vw, 28vw"
                   />
                 </picture>
+                <div class="card-overlay">
+                  <div class="overlay-tag">E-Commerce UX</div>
+                  <div class="overlay-middle">
+                    <h3 class="overlay-title">Bake n' Take Bakery</h3>
+                  </div>
+                  <div class="overlay-action">
+                    <span>View Case Study</span>
+                    <span class="arrow">&nearr;</span>
+                  </div>
+                </div>
+                <div class="card-glare"></div>
               </a>
             </div>
 
             <!-- Card 6: Fruit Hunter AR Game UI/UX -->
             <div class="work-card">
-              <a href="https://www.behance.net/gallery/176044051/AR-Game-UIUX" target="_blank" rel="noopener noreferrer" class="link-box">
+              <a class="link-box" href="https://www.behance.net/gallery/176044051/AR-Game-UIUX" rel="noopener noreferrer" target="_blank">
                 <img
-                  src="portfolio-assets/images/fruit-hunter.webp"
                   alt="Fruit Hunter AR Game UI/UX"
                   class="card-image"
                   loading="lazy"
                   decoding="async"
                   width="600"
                   height="400"
+                  src="portfolio-assets/images/fruit-hunter.webp"
+                  srcset="https://cdn.prod.website-files.com/624aab5f21e2909283a67638/64bea5474b02495987328988_Fruit_Hunter-p-500.webp 500w,
+                          https://cdn.prod.website-files.com/624aab5f21e2909283a67638/64bea5474b02495987328988_Fruit_Hunter-p-800.webp 800w,
+                          https://cdn.prod.website-files.com/624aab5f21e2909283a67638/64bea5474b02495987328988_Fruit_Hunter-p-1080.webp 1080w,
+                          https://cdn.prod.website-files.com/624aab5f21e2909283a67638/64bea5474b02495987328988_Fruit_Hunter-p-1600.webp 1600w,
+                          https://cdn.prod.website-files.com/624aab5f21e2909283a67638/64bea5474b02495987328988_Fruit_Hunter.webp 2000w"
+                  sizes="(max-width: 479px) 93vw, (max-width: 767px) 43vw, (max-width: 991px) 45vw, 28vw"
                 />
+                <div class="card-overlay">
+                  <div class="overlay-tag">AR Experience</div>
+                  <div class="overlay-middle">
+                    <h3 class="overlay-title">Fruit Hunter AR Game</h3>
+                  </div>
+                  <div class="overlay-action">
+                    <span>View Case Study</span>
+                    <span class="arrow">&nearr;</span>
+                  </div>
+                </div>
+                <div class="card-glare"></div>
               </a>
             </div>
           </div>
         </section>
 
         <!-- SCREEN 3: ABOUT -->
-        <section id="screen-about" class="screen about-block" aria-label="About Manoj">
+        <section aria-label="About Manoj" class="screen about-block" id="screen-about">
           <div class="div-block-7">
             <h1 class="heading h2">Hello, I’m Manoj</h1>
             <p class="text textbox">
@@ -178,82 +283,94 @@
             </p>
             <div class="nav-block">
               <div class="div-block-5">
-                <a href="https://www.instagram.com/im_manoj98/" target="_blank" rel="noopener noreferrer" class="button social-button" aria-label="Instagram">
-                  <img src="portfolio-assets/icons/instagram-dark.png" alt="" class="social-icon dark" width="24" height="24" />
-                  <img src="portfolio-assets/icons/instagram-light.png" alt="" class="social-icon light" width="24" height="24" />
+                <a aria-label="Instagram" class="button social-button" href="https://www.instagram.com/im_manoj98/" rel="noopener noreferrer" target="_blank">
+                  <svg fill="none" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd" d="M7.465 1.066C8.638 1.012 9.012 1 12 1C14.988 1 15.362 1.013 16.534 1.066C17.706 1.119 18.506 1.306 19.206 1.577C19.939 1.854 20.604 2.287 21.154 2.847C21.714 3.396 22.146 4.06 22.422 4.794C22.694 5.494 22.88 6.294 22.934 7.464C22.988 8.639 23 9.013 23 12C23 14.987 22.987 15.362 22.934 16.535C22.881 17.705 22.694 18.505 22.422 19.205C22.1459 19.939 21.7132 20.6041 21.154 21.154C20.604 21.714 19.939 22.146 19.206 22.422C18.506 22.694 17.706 22.88 16.536 22.934C15.362 22.988 14.988 23 12 23C9.012 23 8.638 22.987 7.465 22.934C6.295 22.881 5.495 22.694 4.795 22.422C4.06096 22.1459 3.39588 21.7132 2.846 21.154C2.28658 20.6045 1.85354 19.9398 1.577 19.206C1.306 18.506 1.12 17.706 1.066 16.536C1.012 15.361 1 14.987 1 12C1 9.013 1.013 8.638 1.066 7.466C1.119 6.294 1.306 5.494 1.577 4.794C1.85384 4.06014 2.28722 3.3954 2.847 2.846C3.3962 2.2867 4.06059 1.85367 4.794 1.577C5.494 1.306 6.295 1.12 7.465 1.066ZM16.444 3.046C15.284 2.993 14.936 2.982 11.999 2.982C9.062 2.982 8.714 2.993 7.554 3.046C6.481 3.095 5.899 3.274 5.511 3.425C4.998 3.625 4.631 3.862 4.246 4.247C3.88073 4.60179 3.59981 5.0341 3.424 5.512C3.273 5.9 3.094 6.482 3.045 7.555C2.992 8.715 2.981 9.063 2.981 12C2.981 14.937 2.992 15.285 3.045 16.445C3.094 17.518 3.273 18.1 3.424 18.488C3.6 18.965 3.881 19.398 4.246 19.753C4.601 20.118 5.034 20.399 5.511 20.575C5.899 20.726 6.481 20.905 7.554 20.954C8.714 21.007 9.061 21.018 11.999 21.018C14.937 21.018 15.284 21.007 16.444 20.954C17.517 20.905 18.099 20.726 18.487 20.575C19 20.375 19.367 20.138 19.752 19.753C20.117 19.398 20.398 18.965 20.574 18.488C20.725 18.1 20.904 17.518 20.953 16.445C21.006 15.285 21.017 14.937 21.017 12C21.017 9.063 21.006 8.715 20.953 7.555C20.904 6.482 20.725 5.9 20.574 5.512C20.374 4.999 20.137 4.632 19.752 4.247C19.3972 3.88173 18.9649 3.60081 18.487 3.425C18.099 3.274 17.517 3.095 16.444 3.046ZM10.594 15.391C11.3787 15.7176 12.2524 15.7617 13.0659 15.5157C13.8795 15.2697 14.5824 14.7489 15.0546 14.0422C15.5268 13.3356 15.7391 12.4869 15.655 11.6411C15.571 10.7953 15.196 10.005 14.594 9.405C14.2102 9.02148 13.7462 8.72781 13.2353 8.54515C12.7245 8.36248 12.1794 8.29536 11.6395 8.34862C11.0996 8.40187 10.5782 8.57418 10.1128 8.85313C9.64746 9.13208 9.24974 9.51074 8.9483 9.96185C8.64686 10.413 8.44919 10.9253 8.36952 11.462C8.28984 11.9986 8.33015 12.5463 8.48754 13.0655C8.64493 13.5847 8.91548 14.0626 9.27972 14.4647C9.64396 14.8668 10.0928 15.1832 10.594 15.391ZM8.002 8.002C8.52702 7.47697 9.15032 7.0605 9.8363 6.77636C10.5223 6.49222 11.2575 6.34597 12 6.34597C12.7425 6.34597 13.4777 6.49222 14.1637 6.77636C14.8497 7.0605 15.473 7.47697 15.998 8.002C16.523 8.52702 16.9395 9.15032 17.2236 9.8363C17.5078 10.5223 17.654 11.2575 17.654 12C17.654 12.7425 17.5078 13.4777 17.2236 14.1637C16.9395 14.8497 16.523 15.473 15.998 15.998C14.9377 17.0583 13.4995 17.654 12 17.654C10.5005 17.654 9.06234 17.0583 8.002 15.998C6.94166 14.9377 6.34597 13.4995 6.34597 12C6.34597 10.5005 6.94166 9.06234 8.002 8.002ZM18.908 7.188C19.0381 7.06527 19.1423 6.91768 19.2143 6.75397C19.2863 6.59027 19.3248 6.41377 19.3274 6.23493C19.33 6.05609 19.2967 5.87855 19.2295 5.71281C19.1622 5.54707 19.0624 5.39651 18.936 5.27004C18.8095 5.14357 18.6589 5.04376 18.4932 4.97652C18.3275 4.90928 18.1499 4.87598 17.9711 4.87858C17.7922 4.88119 17.6157 4.91965 17.452 4.9917C17.2883 5.06374 17.1407 5.1679 17.018 5.298C16.7793 5.55103 16.6486 5.88712 16.6537 6.23493C16.6588 6.58274 16.7992 6.91488 17.0452 7.16084C17.2911 7.40681 17.6233 7.54723 17.9711 7.5523C18.3189 7.55737 18.655 7.42669 18.908 7.188Z" fill="#C8B8CD" fill-rule="evenodd"/>
+                  </svg>
                 </a>
-                <a href="https://www.behance.net/manojsalunke" target="_blank" rel="noopener noreferrer" class="button social-button" aria-label="Behance">
-                  <img src="portfolio-assets/icons/behance-dark.png" alt="" class="social-icon dark" width="24" height="24" />
-                  <img src="portfolio-assets/icons/behance-light.png" alt="" class="social-icon light" width="24" height="24" />
+                <a aria-label="Behance" class="button social-button" href="https://www.behance.net/manojsalunke" rel="noopener noreferrer" target="_blank">
+                  <svg fill="none" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path clip-rule="evenodd" d="M10.187 11.362C10.7274 11.1221 11.1918 10.739 11.53 10.254C11.8482 9.72698 12.005 9.11823 11.981 8.50303C12.0024 7.94059 11.8985 7.38044 11.677 6.86303C11.4961 6.42229 11.1988 6.03898 10.817 5.75403C10.417 5.46403 9.962 5.26703 9.484 5.17803C8.91945 5.05258 8.34228 4.99285 7.764 5.00003H1.8C1.72044 5.00003 1.64413 5.03164 1.58787 5.0879C1.53161 5.14416 1.5 5.22046 1.5 5.30003V18.641C1.5 18.7206 1.53161 18.7969 1.58787 18.8532C1.64413 18.9094 1.72044 18.941 1.8 18.941H7.9C8.484 18.941 9.066 18.863 9.63 18.708C10.1692 18.5593 10.6775 18.3154 11.131 17.988C11.579 17.6592 11.9395 17.2255 12.181 16.725C12.4545 16.1551 12.5875 15.5279 12.569 14.896C12.5901 14.1147 12.3819 13.3443 11.97 12.68C11.5425 12.028 10.8883 11.5576 10.134 11.36L10.187 11.362ZM4.55 7.25003C4.49696 7.25003 4.44609 7.2711 4.40858 7.30861C4.37107 7.34611 4.35 7.39699 4.35 7.45003V10.55C4.35 10.66 4.44 10.75 4.55 10.75H7.35C7.81413 10.75 8.25925 10.5657 8.58744 10.2375C8.91563 9.90928 9.1 9.46416 9.1 9.00003C9.1 8.5359 8.91563 8.09078 8.58744 7.76259C8.25925 7.4344 7.81413 7.25003 7.35 7.25003H4.55ZM4.35 12.7C4.35 12.59 4.44 12.5 4.55 12.5H7.475C8.03858 12.5 8.57909 12.7239 8.9776 13.1224C9.37612 13.5209 9.6 14.0614 9.6 14.625C9.6 15.1886 9.37612 15.7291 8.9776 16.1276C8.57909 16.5261 8.03858 16.75 7.475 16.75H4.55C4.49696 16.75 4.44609 16.729 4.40858 16.6915C4.37107 16.6539 4.35 16.6031 4.35 16.55V12.7Z" fill="#C8B8CD" fill-rule="evenodd"/>
+                    <path d="M15.4389 5.71002H20.1619C20.2408 5.71001 20.3165 5.74107 20.3726 5.79647C20.4288 5.85187 20.4609 5.92715 20.4619 6.00602L20.4749 6.96802C20.4754 7.00775 20.4681 7.0472 20.4532 7.08406C20.4384 7.12092 20.4164 7.15446 20.3885 7.18274C20.3606 7.21103 20.3273 7.23348 20.2907 7.24881C20.254 7.26414 20.2147 7.27203 20.1749 7.27202H15.4389C15.3594 7.27202 15.283 7.24041 15.2268 7.18415C15.1705 7.12789 15.1389 7.05159 15.1389 6.97202V6.01002C15.1389 5.93046 15.1705 5.85415 15.2268 5.79789C15.283 5.74163 15.3594 5.71002 15.4389 5.71002Z" fill="#C8B8CD"/>
+                    <path clip-rule="evenodd" d="M17.9719 16.87C18.4586 16.8844 18.9369 16.7405 19.3349 16.46C19.5949 16.287 19.8019 16.04 19.9329 15.748C19.9498 15.7103 19.9769 15.6781 20.0112 15.6551C20.0455 15.6321 20.0856 15.6193 20.1269 15.618H22.0479C22.1779 15.618 22.2739 15.74 22.2349 15.864C21.9501 16.8031 21.3762 17.6283 20.5949 18.222C19.7725 18.7574 18.8057 19.0279 17.8249 18.997C17.1279 19.0094 16.4355 18.8815 15.7889 18.621C15.2009 18.3725 14.6773 17.9932 14.2579 17.512C13.8427 17.0124 13.5289 16.4366 13.3339 15.817C13.1003 15.1247 12.987 14.3975 12.9989 13.667C12.9924 12.9467 13.1094 12.2307 13.3449 11.55C13.5603 10.9274 13.8991 10.3547 14.3409 9.86598C14.7744 9.39511 15.2994 9.01774 15.8839 8.75698C16.5122 8.48237 17.1912 8.34269 17.8769 8.34698C18.6072 8.33685 19.3286 8.50868 19.9759 8.84698C20.568 9.17455 21.0776 9.63284 21.4659 10.187C21.8569 10.765 22.1419 11.415 22.3049 12.104C22.4726 12.8303 22.5326 13.5773 22.4829 14.321H15.5379C15.5045 15.0292 15.7362 15.7245 16.1879 16.271C16.4299 16.495 16.7139 16.664 17.0209 16.767C17.3279 16.87 17.6519 16.905 17.9719 16.87ZM15.5999 12.399C15.5998 12.4123 15.6023 12.4255 15.6073 12.4378C15.6123 12.4501 15.6198 12.4613 15.6292 12.4707C15.6386 12.4801 15.6498 12.4875 15.6621 12.4926C15.6744 12.4976 15.6876 12.5001 15.7009 12.5H19.7489C19.7622 12.5001 19.7754 12.4976 19.7877 12.4926C19.8 12.4875 19.8112 12.4801 19.8206 12.4707C19.83 12.4613 19.8374 12.4501 19.8425 12.4378C19.8475 12.4255 19.85 12.4123 19.8499 12.399C19.8499 11.8622 19.6367 11.3474 19.2571 10.9678C18.8775 10.5882 18.3627 10.375 17.8259 10.375H17.6239C17.0871 10.375 16.5723 10.5882 16.1927 10.9678C15.8131 11.3474 15.5999 11.8622 15.5999 12.399Z" fill="#C8B8CD" fill-rule="evenodd"/>
+                  </svg>
                 </a>
-                <a href="https://www.linkedin.com/in/manoj-salunke-937344132/" target="_blank" rel="noopener noreferrer" class="button social-button" aria-label="LinkedIn">
-                  <img src="portfolio-assets/icons/linkedin-dark.png" alt="" class="social-icon dark" width="24" height="24" />
-                  <img src="portfolio-assets/icons/linkedin-light.png" alt="" class="social-icon light" width="24" height="24" />
+                <a aria-label="LinkedIn" class="button social-button" href="https://www.linkedin.com/in/manoj-salunke-937344132/" rel="noopener noreferrer" target="_blank">
+                  <svg fill="none" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.98292 2.82098C4.69559 2.82098 4.41107 2.87758 4.14561 2.98754C3.88015 3.09749 3.63895 3.25866 3.43577 3.46183C3.2326 3.66501 3.07143 3.90621 2.96147 4.17167C2.85152 4.43713 2.79492 4.72165 2.79492 5.00898C2.79492 5.29632 2.85152 5.58083 2.96147 5.8463C3.07143 6.11176 3.2326 6.35296 3.43577 6.55613C3.63895 6.75931 3.88015 6.92048 4.14561 7.03043C4.41107 7.14039 4.69559 7.19698 4.98292 7.19698C5.27025 7.19698 5.55477 7.14039 5.82023 7.03043C6.08569 6.92048 6.3269 6.75931 6.53007 6.55613C6.73325 6.35296 6.89441 6.11176 7.00437 5.8463C7.11433 5.58083 7.17092 5.29632 7.17092 5.00898C7.17092 4.72165 7.11433 4.43713 7.00437 4.17167C6.89441 3.90621 6.73325 3.66501 6.53007 3.46183C6.3269 3.25866 6.08569 3.09749 5.82023 2.98754C5.55477 2.87758 5.27025 2.82098 4.98292 2.82098ZM9.23692 8.85498V20.994H13.0059V14.991C13.0059 13.407 13.3039 11.873 15.2679 11.873C17.2049 11.873 17.2289 13.684 17.2289 15.091V20.995H20.9999V14.338C20.9999 11.068 20.2959 8.55498 16.4739 8.55498C14.6389 8.55498 13.4089 9.56198 12.9059 10.515H12.8549V8.85498H9.23692ZM3.09492 8.85498H6.86992V20.994H3.09492V8.85498Z" fill="#C8B8CD"/>
+                  </svg>
                 </a>
               </div>
-              <a href="https://drive.google.com/file/d/1YPZK4pNhIFZ_hQmYqD-5p0e1x86CvpSQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="button b5">Resume</a>
+              <a class="button b5" href="https://drive.google.com/file/d/1YPZK4pNhIFZ_hQmYqD-5p0e1x86CvpSQ/view?usp=sharing" rel="noopener noreferrer" target="_blank">Resume</a>
             </div>
           </div>
           <div class="div-block-6">
             <picture>
               <source srcset="portfolio-assets/images/portrait.webp" type="image/webp" />
               <img
-                src="portfolio-assets/images/portrait.png"
                 alt="Manoj Salunke Portrait"
                 class="image"
                 loading="lazy"
                 decoding="async"
                 width="400"
                 height="400"
+                src="portfolio-assets/images/portrait.png"
+                srcset="https://cdn.prod.website-files.com/624aab5f21e2909283a67638/64ae6a174ce11632fc6bd8cb_Portfolio-pic-p-500.png 500w,
+                        https://cdn.prod.website-files.com/624aab5f21e2909283a67638/64ae6a174ce11632fc6bd8cb_Portfolio-pic.png 800w"
+                sizes="(max-width: 479px) 220px, (max-width: 991px) 280px, 380px"
               />
             </picture>
           </div>
         </section>
 
         <!-- SCREEN 4: CONTACT -->
-        <section id="screen-contact" class="screen contact-block" aria-label="Contact">
+        <section aria-label="Contact" class="screen contact-block" id="screen-contact">
           <h1 class="heading h3">Let’s get in touch! :)</h1>
           <div class="nav-block in-contact-block">
             <div class="div-block-5">
-              <a href="https://www.instagram.com/im_manoj98/" target="_blank" rel="noopener noreferrer" class="button social-button" aria-label="Instagram">
-                <img src="portfolio-assets/icons/instagram-dark.png" alt="" class="social-icon dark" width="24" height="24" />
-                <img src="portfolio-assets/icons/instagram-light.png" alt="" class="social-icon light" width="24" height="24" />
+              <a aria-label="Instagram" class="button social-button" href="https://www.instagram.com/im_manoj98/" rel="noopener noreferrer" target="_blank">
+                <svg fill="none" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+                  <path clip-rule="evenodd" d="M7.465 1.066C8.638 1.012 9.012 1 12 1C14.988 1 15.362 1.013 16.534 1.066C17.706 1.119 18.506 1.306 19.206 1.577C19.939 1.854 20.604 2.287 21.154 2.847C21.714 3.396 22.146 4.06 22.422 4.794C22.694 5.494 22.88 6.294 22.934 7.464C22.988 8.639 23 9.013 23 12C23 14.987 22.987 15.362 22.934 16.535C22.881 17.705 22.694 18.505 22.422 19.205C22.1459 19.939 21.7132 20.6041 21.154 21.154C20.604 21.714 19.939 22.146 19.206 22.422C18.506 22.694 17.706 22.88 16.536 22.934C15.362 22.988 14.988 23 12 23C9.012 23 8.638 22.987 7.465 22.934C6.295 22.881 5.495 22.694 4.795 22.422C4.06096 22.1459 3.39588 21.7132 2.846 21.154C2.28658 20.6045 1.85354 19.9398 1.577 19.206C1.306 18.506 1.12 17.706 1.066 16.536C1.012 15.361 1 14.987 1 12C1 9.013 1.013 8.638 1.066 7.466C1.119 6.294 1.306 5.494 1.577 4.794C1.85384 4.06014 2.28722 3.3954 2.847 2.846C3.3962 2.2867 4.06059 1.85367 4.794 1.577C5.494 1.306 6.295 1.12 7.465 1.066ZM16.444 3.046C15.284 2.993 14.936 2.982 11.999 2.982C9.062 2.982 8.714 2.993 7.554 3.046C6.481 3.095 5.899 3.274 5.511 3.425C4.998 3.625 4.631 3.862 4.246 4.247C3.88073 4.60179 3.59981 5.0341 3.424 5.512C3.273 5.9 3.094 6.482 3.045 7.555C2.992 8.715 2.981 9.063 2.981 12C2.981 14.937 2.992 15.285 3.045 16.445C3.094 17.518 3.273 18.1 3.424 18.488C3.6 18.965 3.881 19.398 4.246 19.753C4.601 20.118 5.034 20.399 5.511 20.575C5.899 20.726 6.481 20.905 7.554 20.954C8.714 21.007 9.061 21.018 11.999 21.018C14.937 21.018 15.284 21.007 16.444 20.954C17.517 20.905 18.099 20.726 18.487 20.575C19 20.375 19.367 20.138 19.752 19.753C20.117 19.398 20.398 18.965 20.574 18.488C20.725 18.1 20.904 17.518 20.953 16.445C21.006 15.285 21.017 14.937 21.017 12C21.017 9.063 21.006 8.715 20.953 7.555C20.904 6.482 20.725 5.9 20.574 5.512C20.374 4.999 20.137 4.632 19.752 4.247C19.3972 3.88173 18.9649 3.60081 18.487 3.425C18.099 3.274 17.517 3.095 16.444 3.046ZM10.594 15.391C11.3787 15.7176 12.2524 15.7617 13.0659 15.5157C13.8795 15.2697 14.5824 14.7489 15.0546 14.0422C15.5268 13.3356 15.7391 12.4869 15.655 11.6411C15.571 10.7953 15.196 10.005 14.594 9.405C14.2102 9.02148 13.7462 8.72781 13.2353 8.54515C12.7245 8.36248 12.1794 8.29536 11.6395 8.34862C11.0996 8.40187 10.5782 8.57418 10.1128 8.85313C9.64746 9.13208 9.24974 9.51074 8.9483 9.96185C8.64686 10.413 8.44919 10.9253 8.36952 11.462C8.28984 11.9986 8.33015 12.5463 8.48754 13.0655C8.64493 13.5847 8.91548 14.0626 9.27972 14.4647C9.64396 14.8668 10.0928 15.1832 10.594 15.391ZM8.002 8.002C8.52702 7.47697 9.15032 7.0605 9.8363 6.77636C10.5223 6.49222 11.2575 6.34597 12 6.34597C12.7425 6.34597 13.4777 6.49222 14.1637 6.77636C14.8497 7.0605 15.473 7.47697 15.998 8.002C16.523 8.52702 16.9395 9.15032 17.2236 9.8363C17.5078 10.5223 17.654 11.2575 17.654 12C17.654 12.7425 17.5078 13.4777 17.2236 14.1637C16.9395 14.8497 16.523 15.473 15.998 15.998C14.9377 17.0583 13.4995 17.654 12 17.654C10.5005 17.654 9.06234 17.0583 8.002 15.998C6.94166 14.9377 6.34597 13.4995 6.34597 12C6.34597 10.5005 6.94166 9.06234 8.002 8.002ZM18.908 7.188C19.0381 7.06527 19.1423 6.91768 19.2143 6.75397C19.2863 6.59027 19.3248 6.41377 19.3274 6.23493C19.33 6.05609 19.2967 5.87855 19.2295 5.71281C19.1622 5.54707 19.0624 5.39651 18.936 5.27004C18.8095 5.14357 18.6589 5.04376 18.4932 4.97652C18.3275 4.90928 18.1499 4.87598 17.9711 4.87858C17.7922 4.88119 17.6157 4.91965 17.452 4.9917C17.2883 5.06374 17.1407 5.1679 17.018 5.298C16.7793 5.55103 16.6486 5.88712 16.6537 6.23493C16.6588 6.58274 16.7992 6.91488 17.0452 7.16084C17.2911 7.40681 17.6233 7.54723 17.9711 7.5523C18.3189 7.55737 18.655 7.42669 18.908 7.188Z" fill="#C8B8CD" fill-rule="evenodd"/>
+                </svg>
               </a>
-              <a href="https://www.behance.net/manojsalunke" target="_blank" rel="noopener noreferrer" class="button social-button" aria-label="Behance">
-                <img src="portfolio-assets/icons/behance-dark.png" alt="" class="social-icon dark" width="24" height="24" />
-                <img src="portfolio-assets/icons/behance-light.png" alt="" class="social-icon light" width="24" height="24" />
+              <a aria-label="Behance" class="button social-button" href="https://www.behance.net/manojsalunke" rel="noopener noreferrer" target="_blank">
+                <svg fill="none" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+                  <path clip-rule="evenodd" d="M10.187 11.362C10.7274 11.1221 11.1918 10.739 11.53 10.254C11.8482 9.72698 12.005 9.11823 11.981 8.50303C12.0024 7.94059 11.8985 7.38044 11.677 6.86303C11.4961 6.42229 11.1988 6.03898 10.817 5.75403C10.417 5.46403 9.962 5.26703 9.484 5.17803C8.91945 5.05258 8.34228 4.99285 7.764 5.00003H1.8C1.72044 5.00003 1.64413 5.03164 1.58787 5.0879C1.53161 5.14416 1.5 5.22046 1.5 5.30003V18.641C1.5 18.7206 1.53161 18.7969 1.58787 18.8532C1.64413 18.9094 1.72044 18.941 1.8 18.941H7.9C8.484 18.941 9.066 18.863 9.63 18.708C10.1692 18.5593 10.6775 18.3154 11.131 17.988C11.579 17.6592 11.9395 17.2255 12.181 16.725C12.4545 16.1551 12.5875 15.5279 12.569 14.896C12.5901 14.1147 12.3819 13.3443 11.97 12.68C11.5425 12.028 10.8883 11.5576 10.134 11.36L10.187 11.362ZM4.55 7.25003C4.49696 7.25003 4.44609 7.2711 4.40858 7.30861C4.37107 7.34611 4.35 7.39699 4.35 7.45003V10.55C4.35 10.66 4.44 10.75 4.55 10.75H7.35C7.81413 10.75 8.25925 10.5657 8.58744 10.2375C8.91563 9.90928 9.1 9.46416 9.1 9.00003C9.1 8.5359 8.91563 8.09078 8.58744 7.76259C8.25925 7.4344 7.81413 7.25003 7.35 7.25003H4.55ZM4.35 12.7C4.35 12.59 4.44 12.5 4.55 12.5H7.475C8.03858 12.5 8.57909 12.7239 8.9776 13.1224C9.37612 13.5209 9.6 14.0614 9.6 14.625C9.6 15.1886 9.37612 15.7291 8.9776 16.1276C8.57909 16.5261 8.03858 16.75 7.475 16.75H4.55C4.49696 16.75 4.44609 16.729 4.40858 16.6915C4.37107 16.6539 4.35 16.6031 4.35 16.55V12.7Z" fill="#C8B8CD" fill-rule="evenodd"/>
+                  <path d="M15.4389 5.71002H20.1619C20.2408 5.71001 20.3165 5.74107 20.3726 5.79647C20.4288 5.85187 20.4609 5.92715 20.4619 6.00602L20.4749 6.96802C20.4754 7.00775 20.4681 7.0472 20.4532 7.08406C20.4384 7.12092 20.4164 7.15446 20.3885 7.18274C20.3606 7.21103 20.3273 7.23348 20.2907 7.24881C20.254 7.26414 20.2147 7.27203 20.1749 7.27202H15.4389C15.3594 7.27202 15.283 7.24041 15.2268 7.18415C15.1705 7.12789 15.1389 7.05159 15.1389 6.97202V6.01002C15.1389 5.93046 15.1705 5.85415 15.2268 5.79789C15.283 5.74163 15.3594 5.71002 15.4389 5.71002Z" fill="#C8B8CD"/>
+                  <path clip-rule="evenodd" d="M17.9719 16.87C18.4586 16.8844 18.9369 16.7405 19.3349 16.46C19.5949 16.287 19.8019 16.04 19.9329 15.748C19.9498 15.7103 19.9769 15.6781 20.0112 15.6551C20.0455 15.6321 20.0856 15.6193 20.1269 15.618H22.0479C22.1779 15.618 22.2739 15.74 22.2349 15.864C21.9501 16.8031 21.3762 17.6283 20.5949 18.222C19.7725 18.7574 18.8057 19.0279 17.8249 18.997C17.1279 19.0094 16.4355 18.8815 15.7889 18.621C15.2009 18.3725 14.6773 17.9932 14.2579 17.512C13.8427 17.0124 13.5289 16.4366 13.3339 15.817C13.1003 15.1247 12.987 14.3975 12.9989 13.667C12.9924 12.9467 13.1094 12.2307 13.3449 11.55C13.5603 10.9274 13.8991 10.3547 14.3409 9.86598C14.7744 9.39511 15.2994 9.01774 15.8839 8.75698C16.5122 8.48237 17.1912 8.34269 17.8769 8.34698C18.6072 8.33685 19.3286 8.50868 19.9759 8.84698C20.568 9.17455 21.0776 9.63284 21.4659 10.187C21.8569 10.765 22.1419 11.415 22.3049 12.104C22.4726 12.8303 22.5326 13.5773 22.4829 14.321H15.5379C15.5045 15.0292 15.7362 15.7245 16.1879 16.271C16.4299 16.495 16.7139 16.664 17.0209 16.767C17.3279 16.87 17.6519 16.905 17.9719 16.87ZM15.5999 12.399C15.5998 12.4123 15.6023 12.4255 15.6073 12.4378C15.6123 12.4501 15.6198 12.4613 15.6292 12.4707C15.6386 12.4801 15.6498 12.4875 15.6621 12.4926C15.6744 12.4976 15.6876 12.5001 15.7009 12.5H19.7489C19.7622 12.5001 19.7754 12.4976 19.7877 12.4926C19.8 12.4875 19.8112 12.4801 19.8206 12.4707C19.83 12.4613 19.8374 12.4501 19.8425 12.4378C19.8475 12.4255 19.85 12.4123 19.8499 12.399C19.8499 11.8622 19.6367 11.3474 19.2571 10.9678C18.8775 10.5882 18.3627 10.375 17.8259 10.375H17.6239C17.0871 10.375 16.5723 10.5882 16.1927 10.9678C15.8131 11.3474 15.5999 11.8622 15.5999 12.399Z" fill="#C8B8CD" fill-rule="evenodd"/>
+                </svg>
               </a>
-              <a href="https://www.linkedin.com/in/manoj-salunke-937344132/" target="_blank" rel="noopener noreferrer" class="button social-button" aria-label="LinkedIn">
-                <img src="portfolio-assets/icons/linkedin-dark.png" alt="" class="social-icon dark" width="24" height="24" />
-                <img src="portfolio-assets/icons/linkedin-light.png" alt="" class="social-icon light" width="24" height="24" />
+              <a aria-label="LinkedIn" class="button social-button" href="https://www.linkedin.com/in/manoj-salunke-937344132/" rel="noopener noreferrer" target="_blank">
+                <svg fill="none" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4.98292 2.82098C4.69559 2.82098 4.41107 2.87758 4.14561 2.98754C3.88015 3.09749 3.63895 3.25866 3.43577 3.46183C3.2326 3.66501 3.07143 3.90621 2.96147 4.17167C2.85152 4.43713 2.79492 4.72165 2.79492 5.00898C2.79492 5.29632 2.85152 5.58083 2.96147 5.8463C3.07143 6.11176 3.2326 6.35296 3.43577 6.55613C3.63895 6.75931 3.88015 6.92048 4.14561 7.03043C4.41107 7.14039 4.69559 7.19698 4.98292 7.19698C5.27025 7.19698 5.55477 7.14039 5.82023 7.03043C6.08569 6.92048 6.3269 6.75931 6.53007 6.55613C6.73325 6.35296 6.89441 6.11176 7.00437 5.8463C7.11433 5.58083 7.17092 5.29632 7.17092 5.00898C7.17092 4.72165 7.11433 4.43713 7.00437 4.17167C6.89441 3.90621 6.73325 3.66501 6.53007 3.46183C6.3269 3.25866 6.08569 3.09749 5.82023 2.98754C5.55477 2.87758 5.27025 2.82098 4.98292 2.82098ZM9.23692 8.85498V20.994H13.0059V14.991C13.0059 13.407 13.3039 11.873 15.2679 11.873C17.2049 11.873 17.2289 13.684 17.2289 15.091V20.995H20.9999V14.338C20.9999 11.068 20.2959 8.55498 16.4739 8.55498C14.6389 8.55498 13.4089 9.56198 12.9059 10.515H12.8549V8.85498H9.23692ZM3.09492 8.85498H6.86992V20.994H3.09492V8.85498Z" fill="#C8B8CD"/>
+                </svg>
               </a>
             </div>
           </div>
           <div class="div-block-8">
             <div class="text-block-6">Write me an email at </div>
-            <a href="mailto:manojsalunke98@gmail.com" class="link">manojsalunke98@gmail.com</a>
+            <a class="link" href="mailto:manojsalunke98@gmail.com">manojsalunke98@gmail.com</a>
           </div>
           <div class="text-block-7">Or write a message</div>
           <div class="form-block">
-            <form id="email-form" class="form">
+            <form class="form" id="email-form">
               <div class="div-block-3">
-                <label for="name-2" class="field-label">Name</label>
-                <input type="text" id="name-2" name="name" class="text-field" placeholder="Your Name" required />
-                <label for="email-2" class="field-label-2">Email Address</label>
-                <input type="email" id="email-2" name="email" class="text-field" placeholder="Email" required />
-                <textarea id="Message-2" name="message" class="text-field textarea-field" placeholder="Your message" rows="4" required></textarea>
+                <label class="field-label" for="name-2">Name</label>
+                <input class="text-field" id="name-2" name="name" placeholder="Your Name" required type="text" />
+                <label class="field-label-2" for="email-2">Email Address</label>
+                <input class="text-field" id="email-2" name="email" placeholder="Email" required type="email" />
+                <textarea class="text-field textarea-field" id="Message-2" name="message" placeholder="Your message" required rows="4"></textarea>
               </div>
-              <button type="submit" class="button b4">Submit</button>
+              <button class="button b4" type="submit">Submit</button>
             </form>
-            <div id="form-success" class="success-message" hidden>
+            <div class="success-message" hidden id="form-success">
               <div class="text-block-4">Thank you! Your message has been received!</div>
             </div>
-            <div id="form-error" class="error-message" hidden>
+            <div class="error-message" hidden id="form-error">
               <div class="text-block-5">Oops! Something went wrong.</div>
             </div>
           </div>
         </section>
-
       </div>
     </div>
   </main>
