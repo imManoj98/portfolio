@@ -10,67 +10,59 @@ document.addEventListener('DOMContentLoaded', () => {
   const navButtons = document.querySelectorAll('[data-target]');
   const viewport = document.querySelector('.viewport');
 
-  // Flag to prevent double-firing during fast clicks
   let isTransitioning = false;
 
   function showScreen(screenKey, updateHash = true) {
     if (isTransitioning) return;
-    
+
     const validKey = screens[screenKey] ? screenKey : 'landing';
-    
-    // Check if the requested screen is already active
+
     if (screens[validKey].classList.contains('active')) {
-        // Just update hash if needed and return
-        if (validKey === 'landing') {
-            if (updateHash && window.location.hash) {
-                history.pushState('', document.title, window.location.pathname + window.location.search);
-            }
-        } else {
-            if (updateHash && window.location.hash !== `#${validKey}`) {
-                history.pushState(null, '', `#${validKey}`);
-            }
+      if (validKey === 'landing') {
+        if (updateHash && window.location.hash) {
+          history.pushState('', document.title, window.location.pathname + window.location.search);
         }
-        return;
+      } else {
+        if (updateHash && window.location.hash !== `#${validKey}`) {
+          history.pushState(null, '', `#${validKey}`);
+        }
+      }
+      return;
     }
 
     isTransitioning = true;
-    
-    // Smooth scroll back to top before swapping screens
+
     if (viewport.scrollTop > 0) {
       viewport.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // A small timeout allows the scroll-to-top to begin before the DOM swap
     setTimeout(() => {
-        Object.keys(screens).forEach((key) => {
-          if (key === validKey) {
-            screens[key].classList.add('active');
-          } else {
-            screens[key].classList.remove('active');
-          }
-        });
-
-        if (validKey === 'landing') {
-          backBtn.classList.remove('visible');
-          if (updateHash && window.location.hash) {
-            history.pushState('', document.title, window.location.pathname + window.location.search);
-          }
+      Object.keys(screens).forEach((key) => {
+        if (key === validKey) {
+          screens[key].classList.add('active');
         } else {
-          backBtn.classList.add('visible');
-          if (updateHash && window.location.hash !== `#${validKey}`) {
-            history.pushState(null, '', `#${validKey}`);
-          }
+          screens[key].classList.remove('active');
         }
-        
-        // Release the transition lock after animations finish (matches CSS duration of 600ms)
-        setTimeout(() => {
-            isTransitioning = false;
-        }, 600);
-        
+      });
+
+      if (validKey === 'landing') {
+        backBtn.classList.remove('visible');
+        if (updateHash && window.location.hash) {
+          history.pushState('', document.title, window.location.pathname + window.location.search);
+        }
+      } else {
+        backBtn.classList.add('visible');
+        if (updateHash && window.location.hash !== `#${validKey}`) {
+          history.pushState(null, '', `#${validKey}`);
+        }
+      }
+
+      setTimeout(() => {
+        isTransitioning = false;
+      }, 600);
     }, 100);
   }
 
-  // Handle navigation button clicks
   navButtons.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -79,12 +71,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Handle Back button click
   backBtn.addEventListener('click', () => {
     showScreen('landing', true);
   });
 
-  // Support browser back/forward and direct hash links
   function handleHashChange() {
     const hash = window.location.hash.replace('#', '').toLowerCase();
     if (hash && screens[hash]) {
@@ -104,10 +94,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (emailForm) {
     const submitBtn = emailForm.querySelector('button[type="submit"]');
-    
+
     emailForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
       const originalBtnText = submitBtn.textContent;
       submitBtn.textContent = 'Sending...';
       submitBtn.disabled = true;

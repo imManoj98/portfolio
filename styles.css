@@ -1,7 +1,7 @@
-/* Custom Uploaded Fonts from Webflow CDN */
+/* Local Custom Fonts */
 @font-face {
   font-family: 'Luxia display';
-  src: url('https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b015079721062eaabae8a_Luxia-Display.otf') format('opentype');
+  src: url('portfolio-assets/fonts/Luxia-Display.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -9,7 +9,7 @@
 
 @font-face {
   font-family: 'Luxia';
-  src: url('https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b0150431bf2b2dd09e6e4_Luxia-Regular.otf') format('opentype');
+  src: url('portfolio-assets/fonts/Luxia-Regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -17,7 +17,7 @@
 
 @font-face {
   font-family: 'Coves';
-  src: url('https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b00dca2094e5585097ca4_Coves%20Light.otf') format('opentype');
+  src: url('portfolio-assets/fonts/Coves-Light.otf') format('opentype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -25,7 +25,7 @@
 
 @font-face {
   font-family: 'Coves';
-  src: url('https://cdn.prod.website-files.com/624aab5f21e2909283a67638/624b00dcf2caaa3883cf17e1_Coves%20Bold.otf') format('opentype');
+  src: url('portfolio-assets/fonts/Coves-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -103,7 +103,7 @@ html, body {
   flex-direction: column;
   align-items: center;
   overflow-x: hidden;
-  overflow-y: auto; /* Fix for scrolling */
+  overflow-y: auto;
 }
 
 .container-block {
@@ -113,7 +113,7 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 80px 0; /* Clear space for scrolling */
+  padding: 80px 0;
 }
 
 .position-block {
@@ -128,43 +128,38 @@ html, body {
 /* Screens & View Switching Transitions */
 .screen {
   position: absolute;
-  left: 0; 
+  left: 0;
   right: 0;
   top: 0;
   margin: auto;
   width: 100%;
-  
-  /* Initial hidden state: completely transparent and slightly dropped */
+
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translateY(20px);
   filter: blur(4px);
-  
-  /* The transition rule for when the screen is exiting (slower, fade out) */
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
               filter 0.4s cubic-bezier(0.4, 0, 0.2, 1),
               visibility 0.4s;
 }
 
 .screen.active {
-  position: relative; /* Fixes height expansion for parent container so scrolling works */
-  
-  /* Active visible state: fully opaque and in original position */
+  position: relative;
+
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
   filter: blur(0px);
-  
-  /* The transition rule for when the screen is entering (snappier, slide in) */
-  transition: opacity 0.6s cubic-bezier(0.0, 0, 0.2, 1) 0.1s, 
+
+  transition: opacity 0.6s cubic-bezier(0.0, 0, 0.2, 1) 0.1s,
               transform 0.6s cubic-bezier(0.0, 0, 0.2, 1) 0.1s,
               filter 0.6s cubic-bezier(0.0, 0, 0.2, 1) 0.1s;
 }
 
-/* Base layouts for the different screens */
 .screen.landing {
   display: flex;
   flex-direction: column;
@@ -226,7 +221,7 @@ html, body {
 }
 
 .text.textbox {
-  max-width: 40vw; /* Restored to Webflow's original 40vw */
+  max-width: 40vw;
   font-family: 'Comfortaa', sans-serif;
   font-size: 1.2rem;
   line-height: 1.55rem;
@@ -256,10 +251,10 @@ html, body {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  height: 38px; /* Hardcoded to perfectly match social button height */
+  height: 38px;
   min-width: 120px;
   margin-right: 5px;
-  padding: 0 18px; /* Removed top/bottom padding to respect fixed height */
+  padding: 0 18px;
   border: 3px solid var(--light-red);
   background-color: transparent;
   font-family: 'Luxia display', serif;
@@ -301,7 +296,7 @@ html, body {
 /* Social Buttons */
 .div-block-5 {
   display: flex;
-  width: 125px; /* Slight bump for wider 38px buttons */
+  width: 125px;
   margin-right: 20px;
   justify-content: space-between;
 }
@@ -309,8 +304,8 @@ html, body {
 .button.social-button {
   position: relative;
   display: flex;
-  width: 38px; /* Matched exactly to text button height */
-  height: 38px; 
+  width: 38px;
+  height: 38px;
   min-width: 0px;
   margin-right: 0px;
   padding: 0px;
@@ -380,10 +375,10 @@ html, body {
   display: flex;
   width: 100%;
   flex-direction: row;
-  justify-content: center; /* Center aligns the grid if cards don't fill a row */
+  justify-content: center;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 32px; /* Increased from 16px to match original 15px+15px margin layout */
+  gap: 32px;
 }
 
 .work-card {
@@ -414,7 +409,7 @@ html, body {
 
 /* About Portrait */
 .div-block-6 {
-  width: 35%; /* Restores responsive scaling rather than hardcoded 320px */
+  width: 35%;
   max-width: 400px;
   flex-shrink: 0;
 }
@@ -457,7 +452,7 @@ html, body {
 .form-block {
   display: block;
   width: 100%;
-  max-width: 450px; /* Constrains it from stretching full width */
+  max-width: 450px;
   min-width: 30vw;
   margin-top: 15px;
 }
@@ -531,7 +526,7 @@ html, body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Responsive Breakpoints (Matching Webflow Medium / Small / Tiny) */
+/* Responsive Breakpoints */
 @media screen and (max-width: 991px) {
   .container-block {
     width: 90vw;
@@ -554,7 +549,7 @@ html, body {
   }
 
   .text.textbox {
-    max-width: 75vw; /* Overrides the 40vw for tablets */
+    max-width: 75vw;
     font-size: 1rem;
     line-height: 1.4rem;
     text-align: center;
@@ -579,7 +574,7 @@ html, body {
   }
 
   .div-block-6 {
-    width: 320px; /* Constrain on tablet stack */
+    width: 320px;
   }
 
   .div-block-8 {
@@ -691,7 +686,7 @@ html, body {
 
   .div-block-2 {
     justify-content: center;
-    gap: 24px; /* Slightly tighter gap on mobile portrait */
+    gap: 24px;
   }
 
   .work-card {
@@ -706,7 +701,7 @@ html, body {
   }
 
   .div-block-6 {
-    width: 220px; /* Smaller portrait on phones */
+    width: 220px;
   }
 
   .form-block {
