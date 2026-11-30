@@ -153,9 +153,11 @@ html, body {
   width: 100%;
   display: flex;
   align-items: center;
-  margin-bottom: 24px;
-  min-height: 42px;
+  justify-content: flex-start;
+  text-align: left;
   z-index: 100;
+  min-height: 0;
+  margin-bottom: 0;
 }
 
 .back-button {
@@ -184,6 +186,8 @@ html, body {
   opacity: 1;
   pointer-events: auto;
   transform: translateX(0);
+  margin-bottom: 16px;
+  align-self: flex-start;
 }
 
 .back-button:hover, #back-btn:hover {
@@ -847,16 +851,25 @@ html, body {
   }
 }
 
-/* Responsive Breakpoints */
+/* ==========================================================
+   Responsive Breakpoints
+   ========================================================== */
+
 @media screen and (max-width: 991px) {
   .container-block {
     width: 88vw;
+    min-height: 100dvh;
+    min-height: 100vh;
+  }
+
+  .position-block {
+    margin: auto 0;
   }
 
   .screen.about-block {
     flex-direction: column-reverse;
     text-align: center;
-    gap: 28px;
+    gap: 24px;
   }
 
   .div-block-7 {
@@ -884,7 +897,9 @@ html, body {
   }
 
   .div-block-6 {
-    width: 280px;
+    flex: 0 0 auto;
+    width: 240px;
+    height: auto;
   }
 
   .screen.contact-block {
@@ -919,19 +934,25 @@ html, body {
 @media screen and (max-width: 767px) {
   .container-block {
     width: 90vw;
-    min-height: auto;
-    justify-content: flex-start;
-    padding: 28px 0 36px 0;
+    min-height: 100dvh;
+    min-height: 100vh;
+    padding: 20px 0 24px 0;
   }
 
   .position-block {
     min-height: auto;
+    margin: auto 0;
   }
 
   .back-btn-container {
-    justify-content: center;
+    justify-content: flex-start;
+    text-align: left;
+    margin-bottom: 0;
+  }
+
+  .back-button.visible {
     margin-bottom: 14px;
-    min-height: 34px;
+    align-self: flex-start;
   }
 
   .screen.landing {
@@ -980,8 +1001,25 @@ html, body {
     margin-right: 12px;
   }
 
+  /* Fixed tight gap on About screen */
   .screen.about-block {
-    gap: 20px;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .div-block-6 {
+    flex: 0 0 auto;
+    width: 190px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .div-block-6 .image {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 20px;
   }
 
   .div-block-2 {
@@ -1010,19 +1048,25 @@ html, body {
 @media screen and (max-width: 479px) {
   .container-block {
     width: 92vw;
-    min-height: auto;
-    justify-content: flex-start;
-    padding: 20px 0 28px 0;
+    min-height: 100dvh;
+    min-height: 100vh;
+    padding: 16px 0 20px 0;
   }
 
   .position-block {
     min-height: auto;
+    margin: auto 0;
   }
 
   .back-btn-container {
-    justify-content: center;
+    justify-content: flex-start;
+    text-align: left;
+    margin-bottom: 0;
+  }
+
+  .back-button.visible {
     margin-bottom: 12px;
-    min-height: 30px;
+    align-self: flex-start;
   }
 
   .screen.landing {
@@ -1038,7 +1082,7 @@ html, body {
   }
 
   .heading.h2 {
-    font-size: 2rem;
+    font-size: 1.95rem;
     line-height: 1.15;
     margin-bottom: 6px;
   }
@@ -1079,8 +1123,25 @@ html, body {
     gap: 8px;
   }
 
+  /* Fixed tight gap on About screen */
   .screen.about-block {
-    gap: 18px;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .div-block-6 {
+    flex: 0 0 auto;
+    width: 160px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .div-block-6 .image {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 18px;
   }
 
   .div-block-2 {
@@ -1091,10 +1152,6 @@ html, body {
   .work-card {
     width: 100%;
     max-width: 100%;
-  }
-
-  .div-block-6 {
-    width: 200px;
   }
 
   .div-block-8 {
