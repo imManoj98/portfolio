@@ -169,7 +169,7 @@ html, body {
   box-shadow: none;
   backdrop-filter: none;
   padding: 0;
-  font-family: 'Luxia display', 'Playfair Display', Georgia, serif;
+  font-family: 'Luxia display', Georgia, serif;
   color: #C8B8CD;
   font-size: 1.15rem;
   letter-spacing: 0.03em;
@@ -326,7 +326,7 @@ html, body {
 .heading {
   margin-top: 0px;
   margin-bottom: 12px;
-  font-family: 'Luxia display', 'Playfair Display', Georgia, serif;
+  font-family: 'Luxia display', Georgia, serif;
   color: var(--light-red);
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -402,7 +402,7 @@ html, body {
   padding: 0 22px;
   border: 2px solid var(--light-red);
   background-color: rgba(165, 101, 233, 0.04);
-  font-family: 'Luxia display', 'Playfair Display', Georgia, serif;
+  font-family: 'Luxia display', Georgia, serif;
   color: #C8B8CD;
   font-size: 1rem;
   font-weight: 400;
@@ -627,7 +627,7 @@ html, body {
 }
 
 .overlay-title {
-  font-family: 'Luxia display', 'Playfair Display', Georgia, serif;
+  font-family: 'Luxia display', Georgia, serif;
   font-size: 1.28rem;
   line-height: 1.25;
   font-weight: 400;
