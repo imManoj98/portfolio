@@ -8,8 +8,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Red+Hat+Mono:wght@400;500&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
+  <noscript><style>#page-loader{display:none!important;}</style></noscript>
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-acid-lime selection:text-obsidian">
+  <!-- Initial Page Loader -->
+  <div id="page-loader" class="page-loader" role="status" aria-label="Loading portfolio">
+    <div class="page-loader__inner">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" class="w-10 h-10 md:w-12 md:h-12 text-dark-on-surface">
+        <path d="M2 22V6H5.8L12 14.5L18.2 6H22V22H18.4V12L12 20.5L5.6 12V22H2Z" fill="currentColor"></path>
+        <circle cx="25" cy="8.5" r="2.5" fill="#B8F200" class="page-loader__dot"></circle>
+      </svg>
+      <div class="page-loader__bar" aria-hidden="true">
+        <div class="page-loader__progress"></div>
+      </div>
+      <span class="font-label text-label-sm uppercase text-dark-on-surface-muted tracking-widest">LOADING</span>
+    </div>
+  </div>
+
   <div id="top" class="min-h-screen flex flex-col">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:rounded-full focus:bg-dark-surface-container focus:text-dark-on-surface focus:border focus:border-acid-lime font-label text-label-md uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">Skip to main content</a>
 
@@ -226,7 +241,7 @@
             </div>
 
             <div class="relative w-full pr-gutter-md lg:pr-0 lg:max-w-sm">
-              <img src="./assets/images/about-portrait.png" alt="Portrait of Manoj Salunke, UX designer" loading="lazy" decoding="async" class="w-full aspect-[4/5] md:aspect-[3/4] object-cover object-top rounded-sm grayscale contrast-110">
+              <img src="./assets/images/about-portrait.webp" alt="Portrait of Manoj Salunke, UX designer" width="1000" height="1333" decoding="async" fetchpriority="low" class="w-full aspect-[4/5] md:aspect-[3/4] object-cover object-top rounded-sm grayscale contrast-110">
               <div class="absolute -top-3 right-0 md:-top-4 md:-right-4 w-16 h-16 md:w-20 md:h-20 rounded-full bg-acid-lime text-obsidian flex items-center justify-center shadow-none" aria-hidden="true"></div>
             </div>
           </div>
@@ -511,6 +526,7 @@
   </div>
 
   <script src="./js/data/projects.js" defer></script>
+  <script src="./js/modules/loader.js" defer></script>
   <script src="./js/modules/work-stage.js" defer></script>
   <script src="./js/modules/accordion.js" defer></script>
   <script src="./js/modules/contact-form.js" defer></script>

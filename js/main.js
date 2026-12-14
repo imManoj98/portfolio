@@ -6,6 +6,9 @@
   const app = window.Portfolio || {};
 
   function bootstrap() {
+    if (typeof app.initLoader === 'function') {
+      app.initLoader();
+    }
     if (typeof app.initWorkStage === 'function') {
       app.initWorkStage(app.projects || []);
     }
