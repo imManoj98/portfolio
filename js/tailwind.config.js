@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
+  content: ['./index.html', './js/**/*.js', './case-studies/**/*.html'],
   darkMode: 'class',
   theme: {
     extend: {
