@@ -11,8 +11,8 @@ window.Portfolio.initLoader = function () {
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const startTime = performance.now();
-  const minDisplayMs = prefersReduced ? 0 : 350;
-  const maxWaitMs = 2500;
+  const minDisplayMs = prefersReduced ? 0 : 250;
+  const maxWaitMs = 1500;
   let dismissed = false;
 
   function dismiss() {
@@ -31,9 +31,10 @@ window.Portfolio.initLoader = function () {
     }, delay);
   }
 
-  if (document.readyState === 'complete') {
+  if (document.readyState === 'interactive' || document.readyState === 'complete') {
     dismiss();
   } else {
+    document.addEventListener('DOMContentLoaded', dismiss, { once: true });
     window.addEventListener('load', dismiss, { once: true });
     window.setTimeout(dismiss, maxWaitMs);
   }

@@ -10,7 +10,7 @@ window.Portfolio.projects = [
     tags: 'TELEMATICS & IOT',
     cta: 'View Case Study',
     href: './case-studies/vanix-fleet-management.html',
-    img: './assets/images/fleet-management.jpg',
+    img: './assets/images/fleet-management.webp',
     alt: 'Fleet Management System — Telematics and IoT showcase',
   },
   {
@@ -19,7 +19,7 @@ window.Portfolio.projects = [
     tags: 'MOBILE APP UX',
     cta: 'View Case Study',
     href: './case-studies/mirana-app.html',
-    img: './assets/images/mirana-app.jpg',
+    img: './assets/images/mirana-app.webp',
     alt: 'Mirana App Case Study — Mobile App UX showcase',
   },
   {
@@ -28,7 +28,7 @@ window.Portfolio.projects = [
     tags: 'GAMING UI',
     cta: 'Explore Project',
     href: 'https://www.backgammongalaxy.com/',
-    img: './assets/images/backgammon-galaxy.jpg',
+    img: './assets/images/backgammon-galaxy.webp',
     alt: 'Backgammon Galaxy — Gaming UI showcase',
   },
 ];
