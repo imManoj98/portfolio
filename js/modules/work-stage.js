@@ -55,6 +55,14 @@ window.Portfolio.initWorkStage = function (projects) {
     tagsEl.textContent = project.tags;
     ctaEl.textContent = project.cta;
     linkEl.href = project.href;
+    const isExternal = /^https?:\/\//i.test(project.href);
+    if (isExternal) {
+      linkEl.target = '_blank';
+      linkEl.rel = 'noopener noreferrer';
+    } else {
+      linkEl.removeAttribute('target');
+      linkEl.removeAttribute('rel');
+    }
     indexEl.innerHTML = `<span class="text-acid-lime">${project.index}</span> / 03`;
 
     if (panelEl) {

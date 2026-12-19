@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirana Smart Toy App — UX Case Study | Manoj Salunke</title>
+  <meta name="description" content="UX case study by Manoj Salunke: designing the Mirana Smart Toy Companion mobile app connecting Bluetooth RC toy cars with AR games, live tuning, kid-safe social features, and an in-app shop.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mirana Smart Toy App — UX Case Study | Manoj Salunke">
+  <meta property="og:description" content="Turning Bluetooth RC toy cars into a safe, interactive mobile playground for kids and parents.">
+  <meta property="og:image" content="../assets/images/mirana/game-library.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="../assets/icons/favicon.svg" rel="icon" type="image/svg+xml">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../js/tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&family=Wix+Madefor+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Initial Page Loader */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0C0C0C;
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 420ms ease;
+    }
+    .page-loader.is-loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .page-loader__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .page-loader__bar {
+      width: 120px;
+      height: 2px;
+      background-color: #262624;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .page-loader__progress {
+      width: 45%;
+      height: 100%;
+      background-color: #B8F200;
+      border-radius: 9999px;
+      animation: loader-slide 1.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    .page-loader__dot {
+      animation: loader-pulse 1.1s ease-in-out infinite;
+    }
+    @keyframes loader-slide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(320%); }
+    }
+    @keyframes loader-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      .page-loader__progress, .page-loader__dot { animation: none; }
+    }
+  </style>
+  <noscript><style>#page-loader{display:none!important;}</style></noscript>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-acid-lime selection:text-obsidian">
+  <!-- Initial Page Loader -->
+  <div id="page-loader" class="page-loader" role="status" aria-label="Loading case study">
+    <div class="page-loader__inner">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" class="w-10 h-10 md:w-12 md:h-12 text-dark-on-surface">
+        <path d="M2 22V6H5.8L12 14.5L18.2 6H22V22H18.4V12L12 20.5L5.6 12V22H2Z" fill="currentColor"></path>
+        <circle cx="25" cy="8.5" r="2.5" fill="#B8F200" class="page-loader__dot"></circle>
+      </svg>
+      <div class="page-loader__bar" aria-hidden="true">
+        <div class="page-loader__progress"></div>
+      </div>
+      <span class="font-label text-label-sm uppercase text-dark-on-surface-muted tracking-widest">LOADING</span>
+    </div>
+  </div>
+
+  <div id="top" class="min-h-screen flex flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-md focus:py-gutter-sm focus:rounded-full focus:bg-dark-surface-container focus:text-dark-on-surface focus:border focus:border-acid-lime font-label text-label-md uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">Skip to main content</a>
+
+    <!-- Top Navigation (Consistent Portfolio Shell) -->
+    <header class="sticky top-0 z-40 bg-dark-surface border-b border-line-dark">
+      <div class="px-gutter-md md:px-page-margin py-gutter-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-sm md:gap-gutter-md">
+          <a href="../index.html" class="flex items-center gap-gutter-sm md:gap-gutter-md group focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" class="w-6 h-6 md:w-7 md:h-7 text-dark-on-surface group-hover:text-acid-lime transition-colors duration-state-change">
+              <path d="M2 22V6H5.8L12 14.5L18.2 6H22V22H18.4V12L12 20.5L5.6 12V22H2Z" fill="currentColor"></path>
+              <circle cx="25" cy="8.5" r="2.5" fill="#B8F200"></circle>
+            </svg>
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted hidden md:inline">MANOJ SALUNKE</span>
+          </a>
+
+          <nav aria-label="Case study navigation" class="flex items-center gap-gutter-lg md:gap-gutter-xl">
+            <a href="#challenge" class="font-label text-label-md uppercase text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime hidden md:inline">
+              <span data-design-text-token="label-md">Challenge</span>
+            </a>
+            <a href="#research" class="font-label text-label-md uppercase text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime hidden md:inline">
+              <span data-design-text-token="label-md">Research</span>
+            </a>
+            <a href="#implemented" class="font-label text-label-md uppercase text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime hidden md:inline">
+              <span data-design-text-token="label-md">Solution</span>
+            </a>
+            <a href="#decisions" class="font-label text-label-md uppercase text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime hidden md:inline">
+              <span data-design-text-token="label-md">Decisions</span>
+            </a>
+            <a href="#outcome" class="font-label text-label-md uppercase text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime hidden md:inline">
+              <span data-design-text-token="label-md">Outcome</span>
+            </a>
+            <a href="../index.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs md:gap-gutter-sm px-gutter-md py-gutter-xs md:py-gutter-sm rounded-full border border-line-dark bg-dark-surface-container text-dark-on-surface hover:border-acid-lime transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+              <span class="w-1.5 h-1.5 rounded-full bg-acid-lime" aria-hidden="true"></span>
+              <span class="font-label text-label-sm md:text-label-md uppercase">Contact</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Mobile Section Sub-bar -->
+      <nav aria-label="Mobile section navigation" class="md:hidden border-t border-line-dark px-gutter-md py-2 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-gutter-lg min-w-max">
+          <a href="#challenge" class="font-label text-label-sm uppercase text-dark-on-surface-muted hover:text-acid-lime transition-colors duration-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">Challenge</a>
+          <a href="#research" class="font-label text-label-sm uppercase text-dark-on-surface-muted hover:text-acid-lime transition-colors duration-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">Research</a>
+          <a href="#implemented" class="font-label text-label-sm uppercase text-dark-on-surface-muted hover:text-acid-lime transition-colors duration-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">Solution</a>
+          <a href="#decisions" class="font-label text-label-sm uppercase text-dark-on-surface-muted hover:text-acid-lime transition-colors duration-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">Decisions</a>
+          <a href="#outcome" class="font-label text-label-sm uppercase text-dark-on-surface-muted hover:text-acid-lime transition-colors duration-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">Outcome</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="flex-1">
+
+      <!-- 1. Hero Section (Obsidian Dark Polarity) -->
+      <section class="bg-dark-surface px-gutter-md md:px-page-margin pt-section-md pb-section-md md:pt-section-lg md:pb-section-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl md:gap-section-md">
+
+          <!-- Category Tag & Oversized Display Headline -->
+          <div class="flex flex-col gap-gutter-md pt-gutter-sm md:pt-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-acid-lime" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">UX CASE STUDY · MOBILE APP UX</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl uppercase text-dark-on-surface tracking-tight">
+              <span class="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md">
+                <span>MIRANA SMART</span>
+                <span class="inline-block w-20 h-8 md:w-40 md:h-16 rounded-full overflow-hidden border border-acid-lime/40 align-middle">
+                  <img decoding="async" src="../assets/images/mirana/game-library.webp" alt="Mirana Game Library screen preview" class="w-full h-full object-cover object-top">
+                </span>
+              </span>
+              <span class="block text-acid-lime">TOY APP</span>
+            </h1>
+          </div>
+
+          <!-- Hero Bottom Row (Portfolio 12-Col Split) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl items-end pt-gutter-md md:pt-gutter-lg border-t border-line-dark">
+            <div class="md:col-span-7">
+              <p class="font-body text-body-md md:text-body-lg text-dark-on-surface-muted max-w-prose text-pretty">
+                Turning Bluetooth RC toy cars into a safe, interactive mobile playground for kids and parents.
+              </p>
+            </div>
+            <div class="hidden md:flex md:col-span-5 items-center justify-end gap-gutter-xl">
+              <a href="#challenge" class="inline-flex items-center gap-gutter-sm text-dark-on-surface-muted hover:text-acid-lime transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase">SCROLL</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">south</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Metadata Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg border-t border-b border-line-dark py-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">Role</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">UI/UX Designer</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">Duration</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">10 Weeks</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">Platform</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Mobile App (iOS &amp; Android)</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">Focus</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Smart Toy Control, Gaming &amp; Shop</span>
+            </div>
+          </div>
+
+          <!-- Hero Visual: 3 Portrait Mobile App Screens Side-by-Side -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg md:gap-gutter-xl items-stretch max-w-5xl mx-auto w-full">
+            <figure class="flex flex-col gap-gutter-sm">
+              <div class="rounded-[2rem] p-2 border border-line-dark bg-dark-surface-container">
+                <div class="w-14 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                  <img fetchpriority="high" decoding="async" src="../assets/images/mirana/game-library.webp" alt="Mirana Game Library screen showing connected Explorer RC car, quick actions, and AR games" class="w-full h-full object-cover object-top block">
+                </div>
+              </div>
+              <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">01 · GAME LIBRARY</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime">AR &amp; FREE-PLAY HUB</span>
+              </figcaption>
+            </figure>
+
+            <figure class="flex flex-col gap-gutter-sm">
+              <div class="rounded-[2rem] p-2 border border-line-dark bg-dark-surface-container">
+                <div class="w-14 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                  <img decoding="async" src="../assets/images/mirana/tuning.webp" alt="Mirana Car Tuning screen showing live Speed, Torque, Boost, and Handling stats with upgrade cards" class="w-full h-full object-cover object-top block">
+                </div>
+              </div>
+              <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">02 · CAR TUNING</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">LIVE STATS &amp; UPGRADES</span>
+              </figcaption>
+            </figure>
+
+            <figure class="flex flex-col gap-gutter-sm">
+              <div class="rounded-[2rem] p-2 border border-line-dark bg-dark-surface-container">
+                <div class="w-14 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                  <img decoding="async" src="../assets/images/mirana/accessories.webp" alt="Mirana LED Accessories screen with toggles for Roof Light, Turbo Charger, and Front Bumper Light" class="w-full h-full object-cover object-top block">
+                </div>
+              </div>
+              <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">03 · LED ACCESSORIES</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">LIVE COLOR CONTROLS</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. The Challenge (Warm Stone Light Polarity) -->
+      <section id="challenge" class="scroll-mt-24 md:scroll-mt-20 bg-light-surface text-light-on-surface px-gutter-md md:px-page-margin py-section-md md:py-section-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl md:gap-section-md">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+            <div class="lg:col-span-3 flex items-center gap-gutter-sm lg:pt-gutter-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-acid-lime-deep" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">01 · THE CHALLENGE</span>
+            </div>
+            <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface text-balance">
+                SMART TOYS LOSE KIDS' ATTENTION WHEN THE APP FEELS LIKE A <span class="text-acid-lime-deep">BASIC REMOTE.</span>
+              </h2>
+              <p class="font-body text-body-md md:text-body-lg text-light-on-surface-muted max-w-prose text-pretty">
+                Physical RC cars are exciting on day one, but clunky Bluetooth pairing, simple directional controls, and parent safety worries made playtime short-lived.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 Challenge Hairline Rows -->
+          <div class="border-t border-line-light">
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-light py-gutter-lg">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">01</span>
+                <h3 class="font-headline text-title-lg md:text-headline-md uppercase text-light-on-surface">SHORT-LIVED PLAY</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-light-on-surface-muted max-w-prose text-pretty">
+                Once the novelty of basic driving wore off, kids had no goals, challenges, or variety to keep coming back.
+              </p>
+            </article>
+
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-light py-gutter-lg">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">02</span>
+                <h3 class="font-headline text-title-lg md:text-headline-md uppercase text-light-on-surface">FRUSTRATING SETUP</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-light-on-surface-muted max-w-prose text-pretty">
+                Confusing Bluetooth pairing and cluttered menus made parents step in just to get the toy running.
+              </p>
+            </article>
+
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-light py-gutter-lg">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">03</span>
+                <h3 class="font-headline text-title-lg md:text-headline-md uppercase text-light-on-surface">CHILD SAFETY CONCERNS</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-light-on-surface-muted max-w-prose text-pretty">
+                Parents wanted social and connected play without exposing kids under 14 to unsafe online interactions.
+              </p>
+            </article>
+          </div>
+
+          <!-- Highlighted Project Goal Callout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-start pt-gutter-sm">
+            <div class="lg:col-span-3 flex items-center gap-gutter-sm lg:pt-gutter-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-acid-lime-deep" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">PROJECT GOAL</span>
+            </div>
+            <div class="lg:col-span-9">
+              <p class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface text-balance">
+                DESIGN A PLAYFUL, KID-SAFE COMPANION APP THAT CONNECTS PHYSICAL RC DRIVING WITH <span class="text-acid-lime-deep">DIGITAL GAMES, CUSTOMIZATION, AND REWARDS.</span>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. UX Research (Obsidian Dark Polarity) -->
+      <section id="research" class="scroll-mt-24 md:scroll-mt-20 bg-dark-surface border-t border-line-dark text-dark-on-surface px-gutter-md md:px-page-margin py-section-md md:py-section-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl md:gap-section-md">
+
+          <!-- Intro -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+            <div class="lg:col-span-3 flex items-center gap-gutter-sm lg:pt-gutter-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-acid-lime" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">02 · UX RESEARCH</span>
+            </div>
+            <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-dark-on-surface text-balance">
+                BALANCING KIDS' EXCITEMENT WITH <span class="text-acid-lime">PARENTS' PEACE OF MIND.</span>
+              </h2>
+              <p class="font-body text-body-md md:text-body-lg text-dark-on-surface-muted max-w-prose text-pretty">
+                Using a 4-stage Story World process (Mapping, Mining, Managing, Making), I surveyed parents and interviewed children aged 7–10 to map how real playtime breaks down.
+              </p>
+            </div>
+          </div>
+
+          <!-- Part A: Research Highlights (2-Column Grouped Stat Grid) -->
+          <div class="flex flex-col gap-gutter-lg border-t border-line-dark pt-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">RESEARCH HIGHLIGHTS</span>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+
+              <!-- Group 1: Parents -->
+              <div class="flex flex-col border-t border-line-dark">
+                <div class="py-gutter-md border-b border-line-dark flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime">PARENTS · USER SURVEY</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">3 KEY FINDINGS</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-md items-center py-gutter-md border-b border-line-dark">
+                  <span class="col-span-3 font-display text-headline-lg-mobile md:text-headline-md text-acid-lime tabular-nums">80%</span>
+                  <p class="col-span-9 font-body text-body-md text-dark-on-surface-muted text-pretty">Interested in interactive and educational apps alongside physical toys.</p>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-md items-center py-gutter-md border-b border-line-dark">
+                  <span class="col-span-3 font-display text-headline-lg-mobile md:text-headline-md text-dark-on-surface tabular-nums">75%</span>
+                  <p class="col-span-9 font-body text-body-md text-dark-on-surface-muted text-pretty">Said their child owns and enjoys playing with toy cars.</p>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-md items-center py-gutter-md border-b border-line-dark">
+                  <span class="col-span-3 font-display text-headline-lg-mobile md:text-headline-md text-dark-on-surface tabular-nums">60%</span>
+                  <p class="col-span-9 font-body text-body-md text-dark-on-surface-muted text-pretty">Willing to download a companion app to enhance daily playtime.</p>
+                </div>
+              </div>
+
+              <!-- Group 2: Kids Aged 7-10 -->
+              <div class="flex flex-col border-t border-line-dark">
+                <div class="py-gutter-md border-b border-line-dark flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime">KIDS AGED 7–10 · INTERVIEWS</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">3 KEY FINDINGS</span>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-md items-center py-gutter-md border-b border-line-dark">
+                  <span class="col-span-3 font-display text-headline-lg-mobile md:text-headline-md text-acid-lime tabular-nums">95%</span>
+                  <p class="col-span-9 font-body text-body-md text-dark-on-surface-muted text-pretty">Excited to control their toy cars directly through a mobile app.</p>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-md items-center py-gutter-md border-b border-line-dark">
+                  <span class="col-span-3 font-display text-headline-lg-mobile md:text-headline-md text-dark-on-surface tabular-nums">85%</span>
+                  <p class="col-span-9 font-body text-body-md text-dark-on-surface-muted text-pretty">Enjoy virtual race tracks and obstacle courses that add goals.</p>
+                </div>
+                <div class="grid grid-cols-12 gap-gutter-md items-center py-gutter-md border-b border-line-dark">
+                  <span class="col-span-3 font-display text-headline-lg-mobile md:text-headline-md text-dark-on-surface tabular-nums">70%</span>
+                  <p class="col-span-9 font-body text-body-md text-dark-on-surface-muted text-pretty">Want customizable car designs and lights inside the app.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Part B: Dual Personas -->
+          <div class="flex flex-col gap-gutter-lg border-t border-line-dark pt-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">DUAL PERSONAS</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+              <article class="bg-dark-surface-container border border-line-dark rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex items-start justify-between gap-gutter-md border-b border-line-dark pb-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime">YOUNG RACER</span>
+                    <h3 class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-dark-on-surface">ARJUN · 9 YEARS OLD</h3>
+                  </div>
+                  <span class="material-symbols-outlined text-[24px] text-acid-lime" aria-hidden="true">sports_esports</span>
+                </div>
+                <div class="grid grid-cols-1 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">GOALS</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">Realistic intuitive controls, car tuning, AR games, and fresh variety.</p>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs border-t border-line-dark pt-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">PAIN POINTS</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Complicated controls and repetitive play that quickly gets boring.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="bg-dark-surface-container border border-line-dark rounded-lg p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex items-start justify-between gap-gutter-md border-b border-line-dark pb-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime">BUSY PARENT</span>
+                    <h3 class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-dark-on-surface">SNEHA · 35 YEARS OLD</h3>
+                  </div>
+                  <span class="material-symbols-outlined text-[24px] text-acid-lime" aria-hidden="true">shield_person</span>
+                </div>
+                <div class="grid grid-cols-1 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">GOALS</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">Quick setup, creative and educational play, and built-in child safety.</p>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs border-t border-line-dark pt-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">PAIN POINTS</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Complex Bluetooth setup and online privacy risks for kids under 14.</p>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Part C: 4 Design Insights -->
+          <div class="flex flex-col gap-gutter-lg border-t border-line-dark pt-gutter-xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">4 DESIGN INSIGHTS</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+              <article class="flex flex-col gap-gutter-sm border-t border-line-dark pt-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime tabular-nums">01</span>
+                <h3 class="font-display text-title-lg uppercase text-dark-on-surface">SIMPLE KID-FRIENDLY FLOWS</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Zero-jargon onboarding and one-tap Bluetooth reconnection.</p>
+              </article>
+              <article class="flex flex-col gap-gutter-sm border-t border-line-dark pt-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime tabular-nums">02</span>
+                <h3 class="font-display text-title-lg uppercase text-dark-on-surface">LARGE TOUCH CONTROLS</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Oversized buttons built for 7–10 year olds' thumbs.</p>
+              </article>
+              <article class="flex flex-col gap-gutter-sm border-t border-line-dark pt-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime tabular-nums">03</span>
+                <h3 class="font-display text-title-lg uppercase text-dark-on-surface">REAL-TIME FEEDBACK</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Instant battery, connection, and speed readouts while driving.</p>
+              </article>
+              <article class="flex flex-col gap-gutter-sm border-t border-line-dark pt-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime tabular-nums">04</span>
+                <h3 class="font-display text-title-lg uppercase text-dark-on-surface">PLAYFUL VISUALS</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-muted text-pretty">Bright, game-like cards that feel fun without visual clutter.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Highlighted Opportunity Callout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-start bg-dark-surface-container border border-line-dark rounded-lg p-gutter-lg md:p-gutter-xl">
+            <div class="lg:col-span-3 flex items-center gap-gutter-sm lg:pt-gutter-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-acid-lime" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime">OPPORTUNITY</span>
+            </div>
+            <div class="lg:col-span-9">
+              <p class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-dark-on-surface text-balance">
+                TURN EVERY PHYSICAL DRIVE INTO PROGRESSION—UNLOCKING GAMES, TUNING UPGRADES, AND CUSTOMIZATION INSIDE A <span class="text-acid-lime">PARENT-APPROVED SPACE.</span>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. What I Implemented (Warm Stone Light Polarity) -->
+      <section id="implemented" class="scroll-mt-24 md:scroll-mt-20 bg-light-surface text-light-on-surface px-gutter-md md:px-page-margin py-section-md md:py-section-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-section-md">
+
+          <!-- Intro & 4 Pillars (Portfolio Hairline List Style) -->
+          <div class="flex flex-col gap-gutter-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+              <div class="lg:col-span-3 flex items-center gap-gutter-sm lg:pt-gutter-xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-acid-lime-deep" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">03 · WHAT I IMPLEMENTED</span>
+              </div>
+              <div class="lg:col-span-9">
+                <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface text-balance">
+                  ONE CONNECTED PLAYGROUND BUILT AROUND <span class="text-acid-lime-deep">4 SIMPLE PILLARS.</span>
+                </h2>
+              </div>
+            </div>
+
+            <!-- 4 Pillars Hairline List -->
+            <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="border-t border-line-light">
+              <li class="flex flex-col gap-gutter-xs md:flex-row md:items-center md:justify-between md:gap-gutter-md border-b border-line-light py-gutter-md md:py-gutter-lg">
+                <div class="flex items-baseline gap-gutter-md md:gap-gutter-lg">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">01</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">PLAY &amp; CONTROL</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted pl-gutter-lg md:pl-0">Game Library · AR Games · Free Play</span>
+              </li>
+              <li class="flex flex-col gap-gutter-xs md:flex-row md:items-center md:justify-between md:gap-gutter-md border-b border-line-light py-gutter-md md:py-gutter-lg">
+                <div class="flex items-baseline gap-gutter-md md:gap-gutter-lg">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">02</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">TUNE &amp; CUSTOMIZE</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted pl-gutter-lg md:pl-0">Car Tuning · Upgrades · LED Accessories</span>
+              </li>
+              <li class="flex flex-col gap-gutter-xs md:flex-row md:items-center md:justify-between md:gap-gutter-md border-b border-line-light py-gutter-md md:py-gutter-lg">
+                <div class="flex items-baseline gap-gutter-md md:gap-gutter-lg">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">03</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">PROGRESS &amp; SOCIAL</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted pl-gutter-lg md:pl-0">Tasks · Achievements · 3D Avatar · Leaderboard · Chat</span>
+              </li>
+              <li class="flex flex-col gap-gutter-xs md:flex-row md:items-center md:justify-between md:gap-gutter-md border-b border-line-light py-gutter-md md:py-gutter-lg">
+                <div class="flex items-baseline gap-gutter-md md:gap-gutter-lg">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">04</span>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">SAFE ACCESS &amp; SHOP</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted pl-gutter-lg md:pl-0">Parent PIN · Alias Login · In-App Toy Shop</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Feature Spotlight 1: Play, Tune & Customize (Left Sticky Text, Right Paired Phone Mockups) -->
+          <div class="border-t border-line-light pt-section-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">SPOTLIGHT 01 · PLAY, TUNE &amp; CUSTOMIZE</span>
+                <h3 class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface text-balance">
+                  CONTROL THE CAR, TUNE PERFORMANCE, AND CUSTOMIZE <span class="text-acid-lime-deep">LED LIGHTS LIVE.</span>
+                </h3>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md border-t border-line-light pt-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs border-b border-line-light pb-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">01 · Game Library</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                    AR &amp; free-play modes in one tap, with live toy battery and connection status at the top.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs border-b border-line-light pb-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">02 · Virtual Garage</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                    Upgrade motor, brakes, drivetrain, and nitrous using earned coins from real-world drives.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">03 · Live Accessories</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                    Control roof lights, bumper LEDs, and color modes right from the phone in real time.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+              <!-- Row 1: Game Library + Tuning -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+                <figure class="flex flex-col gap-gutter-sm">
+                  <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                    <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                    <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                      <img loading="lazy" decoding="async" src="../assets/images/mirana/game-library-1.webp" alt="Mirana Game Library screen showing Velocity Rush, Supersonic Sprint, and AR game modes" class="w-full h-full object-cover object-top block">
+                    </div>
+                  </div>
+                  <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">GAME LIBRARY</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">1-TAP LAUNCH</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="flex flex-col gap-gutter-sm">
+                  <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                    <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                    <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                      <img loading="lazy" decoding="async" src="../assets/images/mirana/tuning.webp" alt="Car Tuning screen showing Explorer Level 2 performance radar and Motor upgrade cards" class="w-full h-full object-cover object-top block">
+                    </div>
+                  </div>
+                  <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">TUNING</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">LIVE RADAR</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Row 2: Upgrades + Accessories Color Wheel -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+                <figure class="flex flex-col gap-gutter-sm">
+                  <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                    <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                    <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                      <img loading="lazy" decoding="async" src="../assets/images/mirana/upgrades.webp" alt="Upgrades screen listing Motor, Regenerator, Drive Train, and Nitrous parts unlockable with coins" class="w-full h-full object-cover object-top block">
+                    </div>
+                  </div>
+                  <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">UPGRADES</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">COIN UNLOCKS</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="flex flex-col gap-gutter-sm">
+                  <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                    <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                    <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                      <img loading="lazy" decoding="async" src="../assets/images/mirana/accessories-1.webp" alt="Accessories Color Wheel screen for customizing Roof Light LED colors and brightness" class="w-full h-full object-cover object-top block">
+                    </div>
+                  </div>
+                  <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">ACCESSORIES COLOR WHEEL</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">LIVE LED SYNC</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Spotlight 2: Rewards, Avatars & Safe Social (Left Paired Phone Mockups, Right Sticky Text) -->
+          <div class="border-t border-line-light pt-section-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-7 order-2 lg:order-1 flex flex-col gap-gutter-xl">
+              <!-- Row 1: Tasks + Achievements -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+                <figure class="flex flex-col gap-gutter-sm">
+                  <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                    <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                    <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                      <img loading="lazy" decoding="async" src="../assets/images/mirana/tasks.webp" alt="Daily Tasks screen rewarding driving minutes and distance with in-app coins" class="w-full h-full object-cover object-top block">
+                    </div>
+                  </div>
+                  <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">TASKS</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">DAILY REWARDS</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="flex flex-col gap-gutter-sm">
+                  <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                    <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                    <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                      <img loading="lazy" decoding="async" src="../assets/images/mirana/achievements.webp" alt="Achievements screen displaying unlocked badges and milestone progress" class="w-full h-full object-cover object-top block">
+                    </div>
+                  </div>
+                  <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">ACHIEVEMENTS</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">MILESTONE BADGES</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Row 2: 3D Avatar & Profile + Leaderboard & Chat -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+                <figure class="flex flex-col gap-gutter-sm">
+                  <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                    <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                    <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                      <img loading="lazy" decoding="async" src="../assets/images/mirana/profile.webp" alt="My Profile screen showing 3D avatar, Level 1 XP progress, and quick links to Cards, Badges, Leaderboard, and Challenges" class="w-full h-full object-cover object-top block">
+                    </div>
+                  </div>
+                  <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">3D AVATAR &amp; PROFILE</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">ALIAS IDENTITY</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="flex flex-col gap-gutter-sm">
+                  <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                    <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                    <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                      <img loading="lazy" decoding="async" src="../assets/images/mirana/leaderboard.webp" alt="Leaderboard screen showing seasonal rankings with alias usernames" class="w-full h-full object-cover object-top block">
+                    </div>
+                  </div>
+                  <figcaption class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">LEADERBOARD &amp; CHAT</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">SAFE SOCIAL</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 order-1 lg:order-2 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">SPOTLIGHT 02 · REWARDS, AVATARS &amp; SAFE SOCIAL</span>
+                <h3 class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface text-balance">
+                  GIVE KIDS GOALS TO CHASE AND A SAFE SPACE <span class="text-acid-lime-deep">TO SHARE.</span>
+                </h3>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md border-t border-line-light pt-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs border-b border-line-light pb-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">01 · Daily Tasks &amp; Achievements</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                    Turn real driving minutes and distance into coin rewards and collectible badges.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs border-b border-line-light pb-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">02 · 3D Avatar &amp; Profile</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                    Personalized 3D character, earned badges, and a clear level map to track progress.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">03 · Friendly Competition &amp; Chat</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                    Seasonal leaderboards and alias-based messaging built for kid-safe play.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Spotlight 3: Kid-Safe Access & In-App Shop -->
+          <div class="border-t border-line-light pt-section-md flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm max-w-3xl">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">SPOTLIGHT 03 · KID-SAFE ACCESS &amp; IN-APP SHOP</span>
+              <h3 class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface text-balance">
+                PROTECTED FOR PARENTS, READY FOR <span class="text-acid-lime-deep">THE NEXT TOY.</span>
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-t border-line-light pt-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">01 · Alias &amp; Parent PIN</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">Keeps kids under 14 safe during sign-up and in-app purchases.</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs border-t border-line-light pt-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">02 · Browse Mirana Fleet</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">Explore RC models like Explorer and Ranger with clear pricing in ₹.</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs border-t border-line-light pt-gutter-md">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">03 · Seamless Add-on Shop</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">Discover compatible accessories with interactive 3D and AR preview.</p>
+              </div>
+            </div>
+
+            <!-- 3 Equal-Height Portrait Phone Frames Side-by-Side -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg md:gap-gutter-xl items-stretch max-w-5xl mx-auto w-full">
+              <figure class="flex flex-col gap-gutter-sm">
+                <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                  <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                  <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                    <img loading="lazy" decoding="async" src="../assets/images/mirana/sign-in-1.webp" alt="Mirana Sign In screen with kid-safe alias login and parent PIN protection" class="w-full h-full object-cover object-top block">
+                  </div>
+                </div>
+                <figcaption class="flex items-center justify-between pt-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">SIGN IN</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">PARENT PIN</span>
+                </figcaption>
+              </figure>
+
+              <figure class="flex flex-col gap-gutter-sm">
+                <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                  <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                  <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                    <img loading="lazy" decoding="async" src="../assets/images/mirana/shop.webp" alt="Mirana Shop screen featuring Explorer RC car at ₹3999 and accessories banner" class="w-full h-full object-cover object-top block">
+                  </div>
+                </div>
+                <figcaption class="flex items-center justify-between pt-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">MIRANA SHOP</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep tabular-nums">RC FLEET IN ₹</span>
+                </figcaption>
+              </figure>
+
+              <figure class="flex flex-col gap-gutter-sm">
+                <div class="rounded-[2rem] p-2 border border-line-light/40 bg-obsidian">
+                  <div class="w-12 h-1 rounded-full bg-line-dark mx-auto my-1.5" aria-hidden="true"></div>
+                  <div class="rounded-[1.5rem] overflow-hidden aspect-[9/20] bg-obsidian">
+                    <img loading="lazy" decoding="async" src="../assets/images/mirana/listing.webp" alt="Ranger 2WD All Terrain Vehicle product listing with View in 3D and View in AR buttons" class="w-full h-full object-cover object-top block">
+                  </div>
+                </div>
+                <figcaption class="flex items-center justify-between pt-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">PRODUCT LISTING</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-acid-lime-deep">3D &amp; AR PREVIEW</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Key Decisions (Obsidian Dark Polarity — Portfolio Hairline Rows) -->
+      <section id="decisions" class="scroll-mt-24 md:scroll-mt-20 bg-dark-surface border-t border-line-dark text-dark-on-surface px-gutter-md md:px-page-margin py-section-md md:py-section-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+            <div class="lg:col-span-3 flex items-center gap-gutter-sm lg:pt-gutter-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-acid-lime" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-dark-on-surface-muted">04 · KEY DECISIONS</span>
+            </div>
+            <div class="lg:col-span-9">
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-dark-on-surface text-balance">
+                4 DECISIONS THAT MADE PLAY <span class="text-acid-lime">EFFORTLESS.</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="border-t border-line-dark">
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-dark py-gutter-lg">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime tabular-nums">01</span>
+                <h3 class="font-headline text-title-lg md:text-headline-md uppercase text-dark-on-surface">PARENT PIN &amp; ALIAS-FIRST SAFETY</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-dark-on-surface-muted max-w-prose text-pretty">
+                Protected children under 14 with alias identities and parent-PIN gates without slowing down daily play.
+              </p>
+            </article>
+
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-dark py-gutter-lg">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime tabular-nums">02</span>
+                <h3 class="font-headline text-title-lg md:text-headline-md uppercase text-dark-on-surface">THUMB-FIRST CONTROLS FOR AGES 7–10</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-dark-on-surface-muted max-w-prose text-pretty">
+                Used oversized touch targets, clear visual feedback, and vibrant color coding so kids can navigate without reading long text.
+              </p>
+            </article>
+
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-dark py-gutter-lg">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime tabular-nums">03</span>
+                <h3 class="font-headline text-title-lg md:text-headline-md uppercase text-dark-on-surface">PHYSICAL PLAY FUELS DIGITAL REWARDS</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-dark-on-surface-muted max-w-prose text-pretty">
+                Connected real-world driving time and stunts to in-app coins, car upgrades, and unlockable badges to boost long-term toy retention.
+              </p>
+            </article>
+
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-dark py-gutter-lg">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime tabular-nums">04</span>
+                <h3 class="font-headline text-title-lg md:text-headline-md uppercase text-dark-on-surface">FLAT 4-TAB ARCHITECTURE</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-dark-on-surface-muted max-w-prose text-pretty">
+                Kept Game Library, Shop, Profile, and Chat one tap away so kids never get lost in nested menus.
+              </p>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. Outcome (Warm Stone Light Polarity) -->
+      <section id="outcome" class="scroll-mt-24 md:scroll-mt-20 bg-light-surface text-light-on-surface px-gutter-md md:px-page-margin py-section-md md:py-section-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
+            <div class="lg:col-span-3 flex items-center gap-gutter-sm lg:pt-gutter-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-acid-lime-deep" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-muted">05 · OUTCOME</span>
+            </div>
+            <div class="lg:col-span-9">
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface text-balance">
+                A COMPLETE SMART-TOY EXPERIENCE BUILT FOR <span class="text-acid-lime-deep">LONG-TERM PLAY.</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="border-t border-line-light">
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-light py-gutter-lg md:py-gutter-xl">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">01</span>
+                <h3 class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-acid-lime-deep">END-TO-END MOBILE ECOSYSTEM</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-light-on-surface-muted max-w-prose text-pretty">
+                Unified Bluetooth toy control, AR mini-games, customization, safe social play, and e-commerce into one cohesive app.
+              </p>
+            </article>
+
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-light py-gutter-lg md:py-gutter-xl">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">02</span>
+                <h3 class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-acid-lime-deep">DUAL-AUDIENCE BALANCE</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-light-on-surface-muted max-w-prose text-pretty">
+                Delivered bright, rewarding gameplay for 7–10 year olds while giving parents simple setup and PIN-gated safety.
+              </p>
+            </article>
+
+            <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md lg:gap-gutter-xl items-center border-b border-line-light py-gutter-lg md:py-gutter-xl">
+              <div class="lg:col-span-5 flex items-center gap-gutter-md md:gap-gutter-lg">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime-deep tabular-nums">03</span>
+                <h3 class="font-display text-headline-lg-mobile md:text-headline-md uppercase text-acid-lime-deep">READY FOR ENGINEERING HANDOFF</h3>
+              </div>
+              <p data-design-text-token="body-md" class="lg:col-span-7 font-body text-body-md text-light-on-surface-muted max-w-prose text-pretty">
+                Built a complete mobile UI system (Kanit &amp; Archivo Black typography, reusable dark-gaming components, and 4-pillar IA) over a 10-week sprint.
+              </p>
+            </article>
+          </div>
+
+          <!-- Back to Portfolio CTA -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+            <a href="../index.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full border border-line-light bg-light-surface text-light-on-surface hover:border-acid-lime-deep transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime-deep">
+              <span class="material-symbols-outlined text-[16px] text-acid-lime-deep" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Back to Portfolio</span>
+            </a>
+
+            <a href="../index.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full border border-line-light bg-light-surface text-light-on-surface hover:border-acid-lime-deep transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime-deep">
+              <span class="w-1.5 h-1.5 rounded-full bg-acid-lime-deep" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Let's Discuss a Project</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Consistent Portfolio Shell) -->
+    <footer class="bg-dark-surface border-t border-line-dark px-gutter-md md:px-page-margin pt-section-md pb-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl md:gap-section-md">
+
+        <div class="grid grid-cols-2 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl items-start">
+          <div class="col-span-1 md:col-span-3 flex flex-col gap-gutter-sm md:gap-gutter-md">
+            <span class="font-label text-label-sm md:text-label-md uppercase text-dark-on-surface-muted">Case Study</span>
+            <nav aria-label="Footer sitemap">
+              <ul class="space-y-gutter-xs">
+                <li><a href="#challenge" class="text-dark-on-surface hover:text-acid-lime transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime"><span data-design-text-token="body-md" class="font-body text-body-md">The Challenge</span></a></li>
+                <li><a href="#research" class="text-dark-on-surface hover:text-acid-lime transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime"><span data-design-text-token="body-md" class="font-body text-body-md">Research</span></a></li>
+                <li><a href="#implemented" class="text-dark-on-surface hover:text-acid-lime transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime"><span data-design-text-token="body-md" class="font-body text-body-md">What I Implemented</span></a></li>
+                <li><a href="#decisions" class="text-dark-on-surface hover:text-acid-lime transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime"><span data-design-text-token="body-md" class="font-body text-body-md">Key Decisions</span></a></li>
+                <li><a href="#outcome" class="text-dark-on-surface hover:text-acid-lime transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime"><span data-design-text-token="body-md" class="font-body text-body-md">Outcome</span></a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="col-span-1 md:col-span-3 flex flex-col gap-gutter-sm md:gap-gutter-md">
+            <span class="font-label text-label-sm md:text-label-md uppercase text-dark-on-surface-muted">Social Links</span>
+            <ul class="space-y-gutter-xs">
+              <li><a href="https://www.linkedin.com/in/manoj-salunke-937344132/" target="_blank" rel="noopener noreferrer" class="text-dark-on-surface hover:text-acid-lime transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime"><span data-design-text-token="body-md" class="font-body text-body-md">LinkedIn</span></a></li>
+              <li><a href="https://www.behance.net/manojsalunke" target="_blank" rel="noopener noreferrer" class="text-dark-on-surface hover:text-acid-lime transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime"><span data-design-text-token="body-md" class="font-body text-body-md">Behance</span></a></li>
+              <li><a href="https://www.instagram.com/im_manoj98/" target="_blank" rel="noopener noreferrer" class="text-dark-on-surface hover:text-acid-lime transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime"><span data-design-text-token="body-md" class="font-body text-body-md">Instagram</span></a></li>
+            </ul>
+          </div>
+
+          <div class="hidden md:flex md:col-span-6 justify-end">
+            <a href="#top" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to top" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-line-dark bg-dark-surface text-dark-on-surface hover:border-acid-lime hover:text-acid-lime transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm border-t border-line-dark pt-gutter-lg">
+          <span class="font-label text-label-sm md:text-label-md uppercase text-dark-on-surface-muted">© 2026 MANOJ SALUNKE · UX DESIGNER</span>
+          <span class="font-label text-label-sm md:text-label-md uppercase text-dark-on-surface-muted">ALL RIGHTS RESERVED</span>
+        </div>
+
+      </div>
+    </footer>
+  </div>
+  <script src="../js/modules/loader.js"></script>
+  <script>window.Portfolio && window.Portfolio.initLoader && window.Portfolio.initLoader();</script>
+</body>
+</html>
