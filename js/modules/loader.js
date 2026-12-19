@@ -12,7 +12,7 @@ window.Portfolio.initLoader = function () {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const startTime = performance.now();
   const minDisplayMs = prefersReduced ? 0 : 250;
-  const maxWaitMs = 1500;
+  const maxWaitMs = 3500;
   let dismissed = false;
 
   function dismiss() {
@@ -31,11 +31,45 @@ window.Portfolio.initLoader = function () {
     }, delay);
   }
 
-  if (document.readyState === 'interactive' || document.readyState === 'complete') {
-    dismiss();
+  function waitForImages() {
+    const imgs = Array.from(document.querySelectorAll('img'));
+    if (imgs.length === 0) return Promise.resolve();
+
+    const tasks = imgs.map((img) => {
+      if (img.loading === 'lazy') {
+        img.loading = 'eager';
+      }
+      if (img.complete) {
+        return typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        const done = () => {
+          if (typeof img.decode === 'function') {
+            img.decode().catch(() => {}).finally(resolve);
+          } else {
+            resolve();
+          }
+        };
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+    });
+
+    return Promise.all(tasks);
+  }
+
+  const safetyTimer = window.setTimeout(dismiss, maxWaitMs);
+
+  const ready = () => {
+    waitForImages().finally(() => {
+      window.clearTimeout(safetyTimer);
+      dismiss();
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ready, { once: true });
   } else {
-    document.addEventListener('DOMContentLoaded', dismiss, { once: true });
-    window.addEventListener('load', dismiss, { once: true });
-    window.setTimeout(dismiss, maxWaitMs);
+    ready();
   }
 };
